@@ -189,17 +189,17 @@ export default function LoginScreen() {
           
           {/* Logo & School Name */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md border border-white/30">
+            <div className="h-10 sm:h-11 w-28 sm:w-32 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md border border-white/30">
               <img 
-                src="/ipsur-logo.png" 
-                alt="IPSUR Logo Oficial" 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
                 className="w-full h-full object-contain"
               />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-display font-black tracking-wider text-xs sm:text-sm text-white">
-                  INSTITUTO PENINSULAR DEL SUR
+                  {selectedPortalLevel === 'universidad' ? 'INSTITUTO UNIVERSITARIO PENINSULAR DEL SUR' : 'INSTITUTO PENINSULAR DEL SUR'}
                 </span>
                 <span className="hidden md:inline-flex items-center gap-1 bg-ipsur-pink-500/20 text-pink-300 border border-ipsur-pink-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">
                   <Award className="w-3 h-3 text-ipsur-pink-400" />
@@ -207,7 +207,7 @@ export default function LoginScreen() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 hidden sm:block font-medium">
-                Campus Digital & Bachillerato en Línea · <span className="text-pink-300 italic">"La educación es el camino"</span>
+                {selectedPortalLevel === 'universidad' ? 'Campus Digital & Universidad en Línea' : 'Campus Digital & Bachillerato en Línea'} · <span className="text-pink-300 italic">"La educación es el camino"</span>
               </p>
             </div>
           </div>
@@ -388,10 +388,10 @@ export default function LoginScreen() {
                 
                 {/* Floating Institutional Logo */}
                 <div className="inline-block relative mb-2">
-                  <div className="w-20 h-20 sm:w-22 sm:h-22 mx-auto rounded-3xl bg-white p-2.5 flex items-center justify-center shadow-[0_15px_35px_rgba(230,0,126,0.25)] border-2 border-white/90 transform transition-transform duration-300 hover:scale-105">
+                  <div className="w-44 sm:w-48 h-16 sm:h-18 mx-auto rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_15px_35px_rgba(230,0,126,0.25)] border-2 border-white/90 transform transition-transform duration-300 hover:scale-105">
                     <img 
-                      src="/ipsur-logo.png" 
-                      alt="IPSUR Logo" 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
                       className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(46,48,146,0.25)]"
                     />
                   </div>

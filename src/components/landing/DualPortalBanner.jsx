@@ -54,10 +54,10 @@ export default function DualPortalBanner() {
                 <span className="text-xs font-mono font-bold text-slate-400">Portal 01</span>
               </div>
 
-              {/* Icon & Title */}
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-ipsur-pink-600 to-rose-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
-                  <BookOpen className="w-8 h-8" />
+              {/* Logo & Title */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
+                <div className="h-16 w-40 rounded-2xl bg-white p-2 border-2 border-pink-200 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
+                  <img src="/logo-ipsur.jpg" alt="IPSUR Prepa" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-ipsur-pink-600 uppercase tracking-widest block">
@@ -110,10 +110,10 @@ export default function DualPortalBanner() {
                 <span className="text-xs font-mono font-bold text-slate-400">Portal 02</span>
               </div>
 
-              {/* Icon & Title */}
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#0A1128] via-[#141B41] to-sky-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
-                  <GraduationCap className="w-8 h-8" />
+              {/* Logo & Title */}
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
+                <div className="h-16 w-40 rounded-2xl bg-white p-2 border-2 border-sky-200 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
+                  <img src="/logo-iups.jpg" alt="IUPS Universidad" className="w-full h-full object-contain" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-sky-600 uppercase tracking-widest block">

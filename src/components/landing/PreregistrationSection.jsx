@@ -894,14 +894,22 @@ export default function PreregistrationSection() {
 
               {/* Institutional Watermark background */}
               <div className="absolute inset-0 flex items-center justify-center opacity-[0.035] pointer-events-none">
-                <img src="/ipsur-logo.png" alt="Watermark" className="w-96 h-96 object-contain" />
+                <img 
+                  src={completedVoucher.level === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                  alt="Watermark" 
+                  className="w-96 h-96 object-contain" 
+                />
               </div>
 
               {/* Ficha Header */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
                 <div className="flex items-center gap-4 text-left">
-                  <div className="w-16 h-16 rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0">
-                    <img src="/ipsur-logo.png" alt="IPSUR Logo" className="w-full h-full object-contain" />
+                  <div className="w-36 h-14 rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0">
+                    <img 
+                      src={completedVoucher.level === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      alt="Logo Oficial" 
+                      className="w-full h-full object-contain" 
+                    />
                   </div>
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-ipsur-pink-600 block">

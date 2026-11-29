@@ -6,7 +6,7 @@ import { formatDate } from '../../utils/dateFormatter';
 import { Printer, ShieldCheck, CheckCircle2, Award, BookOpen, GraduationCap } from 'lucide-react';
 
 export default function StudentGeneralBoletaModal({ isOpen, onClose }) {
-  const { currentUser, classrooms, institutionalInfo } = useApp();
+  const { currentUser, classrooms, institutionalInfo, selectedPortalLevel } = useApp();
 
   if (!currentUser) return null;
 
@@ -53,19 +53,19 @@ export default function StudentGeneralBoletaModal({ isOpen, onClose }) {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-ipsur-navy-800 pb-4">
             <div className="flex items-center gap-4">
               <img 
-                src="/ipsur-logo.png" 
-                alt="IPSUR Logo Oficial" 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                alt="Logo Oficial" 
                 className="h-16 w-auto object-contain filter drop-shadow-sm"
               />
               <div>
                 <h2 className="text-base font-black tracking-tight text-ipsur-navy-900 uppercase">
-                  {institutionalInfo.schoolName}
+                  {selectedPortalLevel === 'universidad' ? 'INSTITUTO UNIVERSITARIO PENINSULAR DEL SUR' : institutionalInfo.schoolName}
                 </h2>
                 <p className="text-xs italic text-ipsur-pink-600">
                   "{institutionalInfo.schoolMotto}"
                 </p>
                 <p className="text-[10px] text-slate-500 font-semibold tracking-wide mt-0.5">
-                  PREPARATORIA EN LÍNEA · SISTEMA ESCOLAR INTEGRAL EDUCORE
+                  {selectedPortalLevel === 'universidad' ? 'UNIVERSIDAD EN LÍNEA · SISTEMA ESCOLAR INTEGRAL EDUCORE' : 'PREPARATORIA EN LÍNEA · SISTEMA ESCOLAR INTEGRAL EDUCORE'}
                 </p>
               </div>
             </div>

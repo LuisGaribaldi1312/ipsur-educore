@@ -99,10 +99,10 @@ export default function LoginModal({ isOpen, onClose }) {
             ? 'bg-gradient-to-r from-[#060814] via-[#0c1f44] to-[#0369a1]'
             : 'bg-gradient-to-r from-[#0A0D1B] via-[#1E1F5C] to-[#800045]'
         }`}>
-          <div className="w-20 h-20 mx-auto mb-3 rounded-2xl bg-white p-2.5 flex items-center justify-center border-2 border-white/90 shadow-[0_10px_25px_rgba(230,0,126,0.3)]">
+          <div className="w-44 h-16 mx-auto mb-3 rounded-2xl bg-white p-2.5 flex items-center justify-center border-2 border-white/90 shadow-[0_10px_25px_rgba(230,0,126,0.3)]">
             <img 
-              src="/ipsur-logo.png" 
-              alt="IPSUR Logo" 
+              src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+              alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
               className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(46,48,146,0.2)]"
             />
           </div>

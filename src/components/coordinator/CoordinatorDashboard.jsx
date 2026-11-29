@@ -145,12 +145,16 @@ export default function CoordinatorDashboard({ onSelectClassroom }) {
         <div className="relative z-10 w-full p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-12 h-12 rounded-[18px] bg-white p-1.5 flex items-center justify-center shadow-lg border border-white/90">
-                <img src="/ipsur-logo.png" alt="IPSUR Logo" className="w-full h-full object-contain filter drop-shadow" />
+              <div className="w-36 sm:w-40 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg border border-white/90">
+                <img 
+                  src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                  alt="Logo Oficial" 
+                  className="w-full h-full object-contain filter drop-shadow" 
+                />
               </div>
               <div>
                 <span className="text-[10px] sm:text-xs font-bold text-pink-300 uppercase tracking-widest block">
-                  Instituto Peninsular del Sur
+                  {selectedPortalLevel === 'universidad' ? 'Instituto Universitario Peninsular del Sur' : 'Instituto Peninsular del Sur'}
                 </span>
                 <span className="text-[11px] text-indigo-200 font-medium italic block">
                   "La educación es el camino"
@@ -159,7 +163,7 @@ export default function CoordinatorDashboard({ onSelectClassroom }) {
             </div>
 
             <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
-              Bienvenido a IPSUR <span className="text-ipsur-pink-500">EDUCORE</span>
+              Bienvenido a {selectedPortalLevel === 'universidad' ? 'IUPS UNIVERSIDAD' : 'IPSUR PREPA'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 font-normal mt-2 leading-relaxed">
               Toda tu institución. Un solo sistema. Gestión académica, administración, control escolar y tecnología.

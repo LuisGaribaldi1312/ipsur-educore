@@ -53,7 +53,8 @@ export default function ClassroomDetail({ classroomId, onBack }) {
     users,
     isSuperAdmin,
     deleteClassroom,
-    showToast
+    showToast,
+    selectedPortalLevel
   } = useApp();
 
   const classroom = classrooms.find(c => c.id === classroomId);
@@ -166,12 +167,16 @@ export default function ClassroomDetail({ classroomId, onBack }) {
       <div className="rounded-3xl overflow-hidden shadow-xl border border-white/10 bg-gradient-to-r from-[#090C1B] via-[#131742] to-[#69003B] text-white p-6 sm:p-8 md:p-9 relative">
         <div className="relative z-10 max-w-3xl">
           <div className="flex items-center gap-3.5 mb-3.5">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md p-2 flex items-center justify-center border border-white/20 shadow-2xl flex-shrink-0">
-              <img src="/ipsur-logo.png" alt="IPSUR Logo" className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]" />
+            <div className="w-28 sm:w-32 h-12 sm:h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center border border-white/40 shadow-2xl flex-shrink-0">
+              <img 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                alt="Logo Oficial" 
+                className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]" 
+              />
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest bg-gradient-to-r from-ipsur-pink-500 to-rose-600 text-white px-3 py-0.5 rounded-full shadow-sm">
-                Bachillerato Virtual Oficial
+                {selectedPortalLevel === 'universidad' ? 'Nivel Superior en Línea' : 'Bachillerato Virtual Oficial'}
               </span>
               <span className="text-[10px] sm:text-[11px] font-bold bg-white/15 text-indigo-100 px-3 py-0.5 rounded-full border border-white/10">
                 Grupo: {classroom.group}
@@ -220,7 +225,11 @@ export default function ClassroomDetail({ classroomId, onBack }) {
 
         {/* Decorative Watermark Emblem */}
         <div className="absolute right-2 bottom-0 opacity-20 pointer-events-none hidden md:block">
-          <img src="/ipsur-logo.png" alt="IPSUR Watermark" className="w-72 h-auto object-contain filter brightness-150 drop-shadow-2xl" />
+          <img 
+            src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+            alt="Watermark" 
+            className="w-72 h-auto object-contain filter brightness-150 drop-shadow-2xl" 
+          />
         </div>
       </div>
 

@@ -376,30 +376,30 @@ export default function LeftSidebarMenu() {
             }`}>
               {isExpanded ? (
                 <div className="flex flex-col items-center">
-                  {/* Clean White Container for Official IPSUR Logo */}
-                  <div className="w-16 h-16 rounded-[22px] bg-white p-2 flex items-center justify-center shadow-xl mb-2.5 border-2 border-white/90">
+                  {/* Clean White Container for Official Logo */}
+                  <div className="w-44 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-xl mb-2.5 border-2 border-white/90">
                     <img 
-                      src="/ipsur-logo.png" 
-                      alt="IPSUR Logo Oficial" 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo Oficial' : 'IPSUR Logo Oficial'} 
                       className="w-full h-full object-contain filter drop-shadow" 
                     />
                   </div>
                   {selectedPortalLevel === 'universidad' ? (
                     <>
                       <h2 className="font-display text-lg font-black tracking-tight text-white leading-none">
-                        UNIVERSIDAD <span className="text-sky-400">EN LÍNEA</span>
+                        IUPS <span className="text-sky-400">UNIVERSIDAD</span>
                       </h2>
                       <span className="font-display text-[10px] font-bold text-sky-200 tracking-widest uppercase mt-1">
                         Portal Universidad en Línea
                       </span>
                       <p className="italic text-[10px] text-sky-300/90 font-light mt-1 max-w-[200px]">
-                        Educación Superior & Posgrados
+                        "La educación es el camino"
                       </p>
                     </>
                   ) : (
                     <>
                       <h2 className="font-display text-xl font-black tracking-tight text-white leading-none">
-                        IPSUR <span className="text-ipsur-pink-500">EDUCORE</span>
+                        IPSUR <span className="text-ipsur-pink-500">PREPA</span>
                       </h2>
                       <span className="font-display text-[10px] font-bold text-pink-200 tracking-widest uppercase mt-1">
                         Portal Prepa en Línea IPSUR
@@ -413,10 +413,14 @@ export default function LeftSidebarMenu() {
               ) : (
                 <div
                   onClick={toggleSidebar}
-                  className="w-10 h-10 rounded-xl bg-white p-1 text-white flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition"
-                  title="IPSUR EDUCORE (Clic para expandir)"
+                  className="w-12 h-9 rounded-xl bg-white p-1 text-white flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition"
+                  title={`${selectedPortalLevel === 'universidad' ? 'IUPS Universidad' : 'IPSUR Prepa'} (Clic para expandir)`}
                 >
-                  <img src="/ipsur-logo.png" alt="IPSUR Logo" className="w-full h-full object-contain" />
+                  <img 
+                    src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                    alt="Logo Oficial" 
+                    className="w-full h-full object-contain" 
+                  />
                 </div>
               )}
             </div>
@@ -537,11 +541,17 @@ export default function LeftSidebarMenu() {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center">
-                    <img src="/ipsur-logo.png" alt="IPSUR" className="w-full h-full object-contain" />
+                  <div className="w-24 h-10 rounded-xl bg-white p-1 flex items-center justify-center">
+                    <img 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      alt="Logo Oficial" 
+                      className="w-full h-full object-contain" 
+                    />
                   </div>
                   <div>
-                    <h3 className="font-display font-bold text-white text-sm">IPSUR EDUCORE</h3>
+                    <h3 className="font-display font-bold text-white text-xs">
+                      {selectedPortalLevel === 'universidad' ? 'IUPS Universidad' : 'IPSUR Prepa'}
+                    </h3>
                     <p className="text-[10px] text-pink-300">Menú Móvil</p>
                   </div>
                 </div>

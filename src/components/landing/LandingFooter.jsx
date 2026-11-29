@@ -25,19 +25,25 @@ export default function LandingFooter() {
           
           {/* Col 1: Brand & Identity (Spans 4) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+              <div className="flex items-center gap-2 bg-white p-2 rounded-2xl shadow-md border border-white/20">
                 <img 
-                  src="/ipsur-logo.png" 
-                  alt="IPSUR Logo" 
-                  className="w-full h-full object-contain"
+                  src="/logo-ipsur.jpg" 
+                  alt="IPSUR Prepa" 
+                  className="h-9 w-auto object-contain"
+                />
+                <div className="h-7 w-[1.5px] bg-slate-300" />
+                <img 
+                  src="/logo-iups.jpg" 
+                  alt="IUPS Universidad" 
+                  className="h-9 w-auto object-contain"
                 />
               </div>
               <div>
                 <span className="text-base font-black text-white block leading-none">
-                  IPSUR · IUPS EDUCORE
+                  IPSUR · IUPS
                 </span>
-                <span className="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">
+                <span className="text-[10px] text-pink-300 uppercase tracking-widest font-semibold">
                   Prepa & Universidad Peninsular
                 </span>
               </div>

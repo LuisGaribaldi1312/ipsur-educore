@@ -32,7 +32,7 @@ import {
 } from 'lucide-react';
 
 export default function StudentDashboard({ onSelectClassroom }) {
-  const { classrooms, currentUser } = useApp();
+  const { classrooms, currentUser, selectedPortalLevel, currentPortalInfo } = useApp();
 
   // Active view mode: 'cards' or 'list'
   const [viewMode, setViewMode] = useState('cards');
@@ -157,16 +157,26 @@ export default function StudentDashboard({ onSelectClassroom }) {
       {/* Student Executive Hero Banner */}
       <div className="bg-gradient-to-r from-[#0A0D1B] via-[#141B41] to-[#750042] rounded-3xl p-6 sm:p-9 text-white shadow-xl border border-white/10 relative overflow-hidden">
         <div className="relative z-10 max-w-3xl">
-          <div className="flex items-center gap-3.5 mb-3.5">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-[24px] sm:rounded-[28px] bg-white p-2.5 sm:p-3 flex items-center justify-center border-2 border-white/90 shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex-shrink-0 transition-transform duration-300 hover:scale-105">
-              <img src="/ipsur-logo.png" alt="IPSUR Logo Oficial" className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(46,48,146,0.22)]" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 mb-3.5">
+            <div className="w-40 sm:w-48 h-16 sm:h-18 rounded-[20px] bg-white p-2.5 flex items-center justify-center border-2 border-white/90 shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex-shrink-0 transition-transform duration-300 hover:scale-105">
+              <img 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo Oficial' : 'IPSUR Logo Oficial'} 
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(46,48,146,0.22)]" 
+              />
             </div>
             <div>
               <div className="inline-flex items-center gap-2 bg-white/15 px-3 py-0.5 rounded-full text-[11px] font-bold text-pink-200 border border-white/15">
                 <GraduationCap className="w-3.5 h-3.5 text-ipsur-pink-400" />
-                <span>Portal del Estudiante · Prepa en Línea IPSUR</span>
+                <span>
+                  {selectedPortalLevel === 'universidad' ? 'Portal del Estudiante · IUPS Universidad' : 'Portal del Estudiante · Prepa en Línea IPSUR'}
+                </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-indigo-200 mt-1 font-medium tracking-wide">Instituto Peninsular del Sur · Bachillerato Virtual Oficial</p>
+              <p className="text-[11px] sm:text-xs text-indigo-200 mt-1 font-medium tracking-wide">
+                {selectedPortalLevel === 'universidad' 
+                  ? 'Instituto Universitario Peninsular del Sur · Educación Superior en Línea' 
+                  : 'Instituto Peninsular del Sur · Bachillerato Virtual Oficial'}
+              </p>
             </div>
           </div>
 
@@ -207,7 +217,11 @@ export default function StudentDashboard({ onSelectClassroom }) {
 
         {/* Decorative Transparent Watermark */}
         <div className="absolute -right-4 -bottom-10 opacity-20 pointer-events-none hidden md:block">
-          <img src="/ipsur-logo.png" alt="IPSUR Watermark" className="w-80 h-auto object-contain filter brightness-150 drop-shadow-2xl" />
+          <img 
+            src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+            alt="Watermark Oficial" 
+            className="w-80 h-auto object-contain filter brightness-150 drop-shadow-2xl" 
+          />
         </div>
       </div>
 
@@ -839,7 +853,9 @@ export default function StudentDashboard({ onSelectClassroom }) {
                 Boleta Integral de Calificaciones
               </h2>
               <p className="text-xs text-slate-500">
-                Instituto Peninsular del Sur · Bachillerato Virtual Oficial · Ciclo: 1er Bimestre 2026
+                {selectedPortalLevel === 'universidad' 
+                  ? 'Instituto Universitario Peninsular del Sur · Educación Superior · Ciclo: 1er Cuatrimestre 2026' 
+                  : 'Instituto Peninsular del Sur · Bachillerato Virtual Oficial · Ciclo: 1er Bimestre 2026'}
               </p>
             </div>
 

@@ -57,16 +57,22 @@ export default function PortalSelectorScreen() {
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-white p-1 shadow-md flex items-center justify-center">
+          <div className="flex items-center gap-2 bg-white p-1.5 rounded-xl shadow-md">
             <img 
-              src="/ipsur-logo.png" 
+              src="/logo-ipsur.jpg" 
               alt="IPSUR Logo" 
-              className="w-full h-full object-contain"
+              className="h-8 w-auto object-contain"
+            />
+            <div className="h-6 w-[1.5px] bg-slate-300" />
+            <img 
+              src="/logo-iups.jpg" 
+              alt="IUPS Logo" 
+              className="h-8 w-auto object-contain"
             />
           </div>
           <div className="hidden sm:block text-left">
             <span className="text-xs font-black text-white tracking-wide block leading-none">
-              IPSUR · IUPS EDUCORE
+              IPSUR · IUPS
             </span>
             <span className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">
               Portal Alumnos y Docentes
@@ -121,10 +127,10 @@ export default function PortalSelectorScreen() {
               <span className="w-2.5 h-2.5 rounded-full bg-ipsur-pink-500 shadow-[0_0_8px_#E6007E]" />
             </div>
 
-            {/* Icon Graphic */}
+            {/* Logo Graphic */}
             <div className="flex items-center gap-4 mb-5">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-ipsur-pink-700 via-pink-600 to-rose-400 flex items-center justify-center text-white shadow-[0_10px_25px_rgba(230,0,126,0.35)] group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
-                <BookOpen className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+              <div className="h-16 w-36 rounded-2xl bg-white p-2 border border-pink-200 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                <img src="/logo-ipsur.jpg" alt="IPSUR Prepa" className="w-full h-full object-contain" />
               </div>
 
               <div>
@@ -181,10 +187,10 @@ export default function PortalSelectorScreen() {
               <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]" />
             </div>
 
-            {/* Icon Graphic */}
+            {/* Logo Graphic */}
             <div className="flex items-center gap-4 mb-5">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-ipsur-navy-600 via-blue-600 to-sky-400 flex items-center justify-center text-white shadow-[0_10px_25px_rgba(56,189,248,0.3)] group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
-                <GraduationCap className="w-8 h-8 sm:w-10 sm:h-10 text-white" />
+              <div className="h-16 w-36 rounded-2xl bg-white p-2 border border-sky-200 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                <img src="/logo-iups.jpg" alt="IUPS Universidad" className="w-full h-full object-contain" />
               </div>
 
               <div>

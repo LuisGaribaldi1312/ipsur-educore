@@ -121,42 +121,44 @@ export default function LandingNavbar() {
       {/* Main Navigation Bar */}
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-3 sm:py-3.5 flex items-center justify-between gap-4">
         
-        {/* Institutional Crest / Logo */}
+        {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) */}
         <a 
           href="#inicio" 
           onClick={(e) => handleLinkClick(e, '#inicio')}
-          className="flex items-center gap-3.5 group cursor-pointer"
+          className="flex items-center gap-3 group cursor-pointer"
+          title="IPSUR e IUPS - Plataforma Oficial"
         >
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 border border-slate-200 shadow-sm flex items-center justify-center group-hover:scale-105 transition-all">
+          <div className="flex items-center gap-2 sm:gap-3 bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all">
             <img 
-              src="/ipsur-logo.png" 
-              alt="IPSUR Logo Oficial" 
-              className="w-full h-full object-contain filter drop-shadow-[0_1px_3px_rgba(10,17,40,0.15)]"
+              src="/logo-ipsur.jpg" 
+              alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
+              className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+            />
+            <div className="h-7 sm:h-9 w-[1.5px] bg-slate-300" />
+            <img 
+              src="/logo-iups.jpg" 
+              alt="IUPS Instituto Universitario Peninsular del Sur" 
+              className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg sm:text-xl font-black text-[#0A1128] tracking-tight leading-none font-display">
-                IPSUR <span className="text-ipsur-pink-600">·</span> IUPS
-              </span>
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200">
-                EDUCORE
-              </span>
-            </div>
-            <span className="text-[11px] sm:text-xs font-semibold text-slate-500 block leading-tight mt-0.5">
-              Instituto Peninsular del Sur & IUPS Universidad
+          <div className="hidden 2xl:flex flex-col">
+            <span className="text-[10px] font-black uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-md border border-pink-200 w-fit">
+              Campus Virtual Oficial
+            </span>
+            <span className="text-xs font-bold text-slate-600 block leading-tight mt-1">
+              IPSUR & IUPS Universidad
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Navigation Links - Larger Typography */}
         <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-ipsur-navy-900 hover:bg-slate-100 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="px-3 xl:px-4 py-2.5 rounded-xl text-[14px] xl:text-[15px] font-extrabold text-slate-800 hover:text-ipsur-pink-600 hover:bg-pink-50/60 transition-all flex items-center gap-1.5 cursor-pointer tracking-tight"
             >
               <span>{link.label}</span>
               {link.badge && (
@@ -215,15 +217,19 @@ export default function LandingNavbar() {
                       setPortalDropdownOpen(false);
                       goToPortalApp('prepa');
                     }}
-                    className="w-full p-3 rounded-xl bg-slate-50 hover:bg-pink-50/70 border border-slate-200 hover:border-pink-300 text-left transition flex items-center justify-between group cursor-pointer"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50/70 border border-slate-200 hover:border-pink-300 text-left transition flex items-center justify-between group cursor-pointer"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-ipsur-pink-600 to-rose-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                        <BookOpen className="w-5 h-5" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-pink-200 flex items-center justify-center flex-shrink-0 shadow-xs">
+                        <img 
+                          src="/logo-ipsur.jpg" 
+                          alt="IPSUR Logo" 
+                          className="h-full w-full object-contain group-hover:scale-105 transition-transform" 
+                        />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold text-ipsur-pink-600 uppercase tracking-wide block">
-                          Bachillerato Oficial SEP
+                          Bachillerato Oficial
                         </span>
                         <h4 className="text-xs font-black text-slate-900 group-hover:text-ipsur-pink-600">
                           Prepa en Línea IPSUR
@@ -240,18 +246,22 @@ export default function LandingNavbar() {
                       setPortalDropdownOpen(false);
                       goToPortalApp('universidad');
                     }}
-                    className="w-full p-3 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 text-left transition flex items-center justify-between group cursor-pointer"
+                    className="w-full p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 text-left transition flex items-center justify-between group cursor-pointer"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#0A1128] to-sky-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
-                        <GraduationCap className="w-5 h-5" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-sky-200 flex items-center justify-center flex-shrink-0 shadow-xs">
+                        <img 
+                          src="/logo-iups.jpg" 
+                          alt="IUPS Logo" 
+                          className="h-full w-full object-contain group-hover:scale-105 transition-transform" 
+                        />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold text-sky-600 uppercase tracking-wide block">
-                          Licenciatura & Ingenierías
+                          Nivel Superior
                         </span>
                         <h4 className="text-xs font-black text-slate-900 group-hover:text-sky-600">
-                          IUPS Universidad en Línea
+                          IUPS Universidad
                         </h4>
                       </div>
                     </div>
@@ -283,6 +293,13 @@ export default function LandingNavbar() {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl space-y-4 animate-fadeIn">
           
+          {/* Official Logos Header in Mobile Drawer */}
+          <div className="flex items-center justify-center gap-3 p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
+            <img src="/logo-ipsur.jpg" alt="IPSUR" className="h-9 w-auto object-contain" />
+            <div className="h-7 w-[1.5px] bg-slate-300" />
+            <img src="/logo-iups.jpg" alt="IUPS" className="h-9 w-auto object-contain" />
+          </div>
+
           {/* Two Direct Portal Login Cards on Mobile */}
           <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
             <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block text-center">
@@ -324,7 +341,7 @@ export default function LandingNavbar() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-ipsur-navy-900 transition"
+                className="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-extrabold text-slate-800 hover:bg-pink-50 hover:text-ipsur-pink-600 transition"
               >
                 <span>{link.label}</span>
                 {link.badge && (

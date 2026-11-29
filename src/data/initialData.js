@@ -330,6 +330,7 @@ export const PORTAL_CONFIG = {
     badgeText: 'Prepa en Línea IPSUR',
     rvoe: 'Acuerdo No. 202664BA',
     accentColor: 'ipsur-pink',
+    logoUrl: '/logo-ipsur.jpg',
     location: 'Calle 6 entre 20 y 25, Col. Centro, Playa del Carmen, Q. Roo, C.P. 77710',
     phone: '+52 (984) 121-0233',
     whatsapp: '529843238984',
@@ -350,6 +351,7 @@ export const PORTAL_CONFIG = {
     badgeText: 'IUPS Universidad',
     rvoe: 'RVOE Oficial SEP (en trámite)',
     accentColor: 'sky',
+    logoUrl: '/logo-iups.jpg',
     location: 'Calle 6 Norte con Ave. 25, Col. Centro, Playa del Carmen, Q. Roo, C.P. 77712',
     phone: '+52 (984) 362-3473',
     whatsapp: '529843623473',
@@ -369,7 +371,9 @@ export const INSTITUTIONAL_INFO = {
   version: 'v1.0.0',
   supportEmail: 'soporte.educore@ipsur.edu.mx',
   phone: '+52 (998) 845-2100',
-  logoUrl: '/ipsur-logo.png'
+  logoUrl: '/logo-ipsur.jpg',
+  prepaLogoUrl: '/logo-ipsur.jpg',
+  univLogoUrl: '/logo-iups.jpg'
 };
 
 // Zero demo data: Everything clean, ready for live data capture
