@@ -61,7 +61,7 @@ export default function UserManagerModal({ isOpen, onClose }) {
     level: selectedPortalLevel || 'prepa', // 'prepa' | 'universidad' | 'both'
     matricula: '',
     title: '',
-    specialty: 'Bachillerato General',
+    specialty: 'Bachillerato en Comunicación',
     shift: 'En Línea',
     phone: '+52 (998) 845-2100',
     scope: 'assigned',
@@ -165,7 +165,7 @@ export default function UserManagerModal({ isOpen, onClose }) {
       role: initialRole,
       matricula: `IPS-${Math.floor(100 + Math.random() * 900)}`,
       title: '',
-      specialty: 'Bachillerato General',
+      specialty: 'Bachillerato en Comunicación',
       shift: 'En Línea',
       phone: '+52 (998) 845-2100',
       scope: roleDefaults.scope,

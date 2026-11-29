@@ -155,51 +155,54 @@ export default function AcademicOffersSection() {
               </div>
             </div>
 
-            {/* 3 Modalidades de Prepa */}
+            {/* Modalidad de Estudio Oficial de Prepa */}
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4">
-                3 Modalidades de Estudio para Tu Vida:
+                Modalidad Oficial de Estudio:
               </h4>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-gradient-to-r from-slate-50 via-white to-pink-50/30 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 {PREPA_DATA.modalities.map((mod) => (
-                  <div key={mod.id} className="bg-slate-50/70 hover:bg-white rounded-3xl p-6 border border-slate-200 transition-all hover:shadow-lg flex flex-col justify-between">
+                  <div key={mod.id} className="space-y-4 w-full">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 border border-pink-200 px-3 py-1 rounded-full">
+                        {mod.duration}
+                      </span>
+                      <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                        {PREPA_DATA.rvoe}
+                      </span>
+                    </div>
+
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-1 rounded-full">
-                          {mod.duration}
-                        </span>
-                        <Clock className="w-4 h-4 text-slate-400" />
-                      </div>
-                      <h5 className="text-base font-bold text-slate-900 mb-1">{mod.title}</h5>
-                      <span className="text-xs font-semibold text-slate-500 block mb-3">{mod.subtitle}</span>
-                      <p className="text-xs text-slate-600 leading-relaxed mb-4">{mod.desc}</p>
-                      
-                      <div className="space-y-2 border-t border-slate-200/60 pt-3">
-                        {mod.highlights.map((h, i) => (
-                          <div key={i} className="flex items-start gap-2 text-[11px] text-slate-600">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-ipsur-pink-500 flex-shrink-0 mt-0.5" />
-                            <span>{h}</span>
-                          </div>
-                        ))}
-                      </div>
+                      <h5 className="text-lg sm:text-xl font-black text-slate-900 mb-1">{mod.title}</h5>
+                      <span className="text-xs font-bold text-slate-500 block mb-2">{mod.subtitle}</span>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-3xl">{mod.desc}</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100">
+                      {mod.highlights.map((h, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-slate-700 font-medium">
+                          <CheckCircle2 className="w-4 h-4 text-ipsur-pink-500 flex-shrink-0 mt-0.5" />
+                          <span>{h}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* 4 Programas de Bachillerato */}
+            {/* 3 Programas de Bachillerato */}
             <div>
               <h4 className="text-xs font-black uppercase tracking-widest text-slate-400 mb-4">
-                Los 4 Bachilleratos Oficiales de IPSUR:
+                Los 3 Bachilleratos Oficiales de IPSUR:
               </h4>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
                 {PREPA_DATA.programs.map((prog) => {
                   const Icon = getPrepaIcon(prog.id);
                   return (
                     <div 
                       key={prog.id}
-                      className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-100 hover:border-ipsur-pink-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+                      className="bg-white rounded-3xl p-6 sm:p-7 border-2 border-slate-100 hover:border-ipsur-pink-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-4">
@@ -219,13 +222,13 @@ export default function AcademicOffersSection() {
                             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
                               {prog.type}
                             </span>
-                            <h4 className="text-lg font-bold text-slate-900 group-hover:text-ipsur-pink-600 transition-colors">
+                            <h4 className="text-base font-bold text-slate-900 group-hover:text-ipsur-pink-600 transition-colors">
                               {prog.name}
                             </h4>
                           </div>
                         </div>
 
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+                        <p className="text-xs text-slate-600 leading-relaxed mb-5">
                           {prog.desc}
                         </p>
 
@@ -233,7 +236,7 @@ export default function AcademicOffersSection() {
                           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
                             Competencias y Habilidades Clave:
                           </span>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <div className="space-y-1.5">
                             {prog.skills.map((skill, sIdx) => (
                               <div key={sIdx} className="flex items-center gap-2 text-xs text-slate-700 font-medium">
                                 <Check className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
@@ -249,13 +252,13 @@ export default function AcademicOffersSection() {
                       </div>
 
                       <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                        <span className="text-xs font-mono text-emerald-600 font-bold">RVOE SEP Oficial</span>
+                        <span className="text-xs font-mono text-emerald-600 font-bold">{PREPA_DATA.rvoe}</span>
                         <button
                           type="button"
                           onClick={() => goToPortalApp('prepa')}
                           className="text-xs font-bold text-ipsur-pink-600 hover:text-ipsur-pink-700 flex items-center gap-1.5 cursor-pointer"
                         >
-                          <span>Iniciar Sesión en Prepa</span>
+                          <span>Iniciar Sesión</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -353,197 +356,77 @@ export default function AcademicOffersSection() {
               ))}
             </div>
 
-            {/* Sub-Filters for IUPS Offer: Licenciaturas (8) | Ingenierías (3) | Maestrías (8) */}
+            {/* IUPS Official University Programs (Pedagogía & 3 Ingenierías) */}
             <div>
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
                 <div>
                   <h4 className="text-xs font-black uppercase tracking-widest text-slate-400">
-                    Catálogo de Programas Universitarios Oficiales:
+                    Catálogo de Carreras Universitarias Oficiales:
                   </h4>
                   <span className="text-sm font-bold text-slate-700">
-                    {univSubTab === 'licenciaturas' && '8 Licenciaturas con Alta Demanda Laboral'}
-                    {univSubTab === 'ingenierias' && '3 Ingenierías con Formación Tecnológica Avanzada'}
-                    {univSubTab === 'maestrias' && '8 Maestrías para Especialización y Alta Dirección'}
+                    1 Licenciatura y 3 Ingenierías con Formación Profesional Avanzada
                   </span>
                 </div>
 
-                <div className="flex items-center p-1 bg-slate-100 rounded-xl border border-slate-200">
-                  <button
-                    type="button"
-                    onClick={() => setUnivSubTab('licenciaturas')}
-                    className={`py-2 px-3.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      univSubTab === 'licenciaturas'
-                        ? 'bg-sky-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    Licenciaturas (8)
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setUnivSubTab('ingenierias')}
-                    className={`py-2 px-3.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      univSubTab === 'ingenierias'
-                        ? 'bg-sky-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    Ingenierías (3)
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setUnivSubTab('maestrias')}
-                    className={`py-2 px-3.5 rounded-lg text-xs font-bold transition cursor-pointer ${
-                      univSubTab === 'maestrias'
-                        ? 'bg-sky-600 text-white shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    Maestrías (8)
-                  </button>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">
+                  <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
+                  <span>Programas con Apego Oficial SEP</span>
                 </div>
               </div>
 
-              {/* Subtab 1: 8 Licenciaturas */}
-              {univSubTab === 'licenciaturas' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {IUPS_DATA.academicOffer.licenciaturas.map((carrera) => {
-                    const Icon = getUnivIcon(carrera.id);
-                    return (
-                      <div 
-                        key={carrera.id}
-                        className="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-sky-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
-                              {carrera.area}
-                            </span>
-                            <span className="text-[11px] font-mono text-slate-400 font-semibold">{carrera.duration}</span>
-                          </div>
-
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-ipsur-navy-700 to-sky-500 text-white flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform">
-                            <Icon className="w-5 h-5" />
-                          </div>
-
-                          <h5 className="text-base font-bold text-slate-900 group-hover:text-sky-600 transition-colors mb-2">
-                            {carrera.name}
-                          </h5>
-
-                          <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                            {carrera.desc}
-                          </p>
-
-                          <div className="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-2">
-                            <strong className="text-slate-700 block">Campo de Aplicación:</strong>
-                            {carrera.field}
-                          </div>
+              {/* 4 Official University Programs Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {[
+                  ...IUPS_DATA.academicOffer.licenciaturas.map(c => ({ ...c, typeLabel: 'Licenciatura Oficial' })),
+                  ...IUPS_DATA.academicOffer.ingenierias.map(c => ({ ...c, typeLabel: 'Ingeniería Oficial' }))
+                ].map((carrera) => {
+                  const Icon = getUnivIcon(carrera.id);
+                  return (
+                    <div 
+                      key={carrera.id}
+                      className="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-sky-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
+                            {carrera.typeLabel}
+                          </span>
+                          <span className="text-[11px] font-mono text-slate-400 font-semibold">{carrera.duration}</span>
                         </div>
 
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                          <span className="font-mono text-emerald-600 font-bold">RVOE SEP</span>
-                          <span className="text-sky-600 font-semibold group-hover:translate-x-1 transition-transform">Info →</span>
+                        <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-ipsur-navy-700 to-sky-500 text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform">
+                          <Icon className="w-6 h-6" />
+                        </div>
+
+                        <h5 className="text-base font-bold text-slate-900 group-hover:text-sky-600 transition-colors mb-2">
+                          {carrera.name}
+                        </h5>
+
+                        <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                          {carrera.desc}
+                        </p>
+
+                        <div className="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-2">
+                          <strong className="text-slate-700 block mb-0.5">Campo de Aplicación:</strong>
+                          {carrera.field}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
 
-              {/* Subtab 2: 3 Ingenierías */}
-              {univSubTab === 'ingenierias' && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {IUPS_DATA.academicOffer.ingenierias.map((ing) => {
-                    const Icon = getUnivIcon(ing.id);
-                    return (
-                      <div 
-                        key={ing.id}
-                        className="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-sky-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
-                              {ing.area}
-                            </span>
-                            <span className="text-[11px] font-mono text-slate-400 font-semibold">{ing.duration}</span>
-                          </div>
-
-                          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-slate-900 to-sky-600 text-white flex items-center justify-center mb-4 shadow-md group-hover:scale-105 transition-transform">
-                            <Icon className="w-6 h-6" />
-                          </div>
-
-                          <h5 className="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors mb-2">
-                            {ing.name}
-                          </h5>
-
-                          <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                            {ing.desc}
-                          </p>
-
-                          <div className="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 mb-2">
-                            <strong className="text-slate-700 block mb-0.5">Especialización de la Carrera:</strong>
-                            {ing.field}
-                          </div>
-                        </div>
-
-                        <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                          <span className="font-mono text-emerald-600 font-bold">RVOE SEP Federal</span>
-                          <span className="text-sky-600 font-semibold">Modalidad Ejecutiva</span>
-                        </div>
+                      <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
+                        <span className="font-mono text-slate-500 font-bold">{carrera.modality}</span>
+                        <button
+                          type="button"
+                          onClick={() => goToPortalApp('universidad')}
+                          className="text-xs font-bold text-sky-600 hover:text-sky-700 flex items-center gap-1 cursor-pointer"
+                        >
+                          <span>Entrar al Portal</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {/* Subtab 3: 8 Maestrías */}
-              {univSubTab === 'maestrias' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {IUPS_DATA.academicOffer.maestrias.map((posgrado) => {
-                    const Icon = getUnivIcon(posgrado.id);
-                    return (
-                      <div 
-                        key={posgrado.id}
-                        className="bg-white rounded-3xl p-6 border-2 border-slate-100 hover:border-sky-400 transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between group"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full">
-                              Posgrado Oficial
-                            </span>
-                            <span className="text-[11px] font-mono text-slate-400 font-semibold">{posgrado.duration}</span>
-                          </div>
-
-                          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-800 to-sky-500 text-white flex items-center justify-center mb-3 shadow-md group-hover:scale-105 transition-transform">
-                            <Icon className="w-5 h-5" />
-                          </div>
-
-                          <h5 className="text-base font-bold text-slate-900 group-hover:text-sky-600 transition-colors mb-2">
-                            {posgrado.name}
-                          </h5>
-
-                          <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                            {posgrado.desc}
-                          </p>
-
-                          <div className="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 mb-2">
-                            <strong className="text-slate-700 block">Dirigido a:</strong>
-                            {posgrado.target}
-                          </div>
-                        </div>
-
-                        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400">
-                          <span className="font-mono text-emerald-600 font-bold">RVOE Grado Maestría</span>
-                          <span className="text-sky-600 font-semibold group-hover:translate-x-1 transition-transform">Ver →</span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             {/* Mensaje de Rectoría / Filosofía IUPS */}

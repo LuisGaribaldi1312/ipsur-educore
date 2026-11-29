@@ -207,7 +207,7 @@ export default function LoginScreen() {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 hidden sm:block font-medium">
-                Campus Digital & Bachillerato General en Línea · <span className="text-pink-300 italic">"La educación es el camino"</span>
+                Campus Digital & Bachillerato en Línea · <span className="text-pink-300 italic">"La educación es el camino"</span>
               </p>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function LoginScreen() {
               </span>
               <span className="text-white/30">•</span>
               <span className="text-xs text-slate-400 font-mono">
-                {selectedPortalLevel === 'universidad' ? 'Campus Digital Universitario' : (institutionalInfo?.rvoe || 'RVOE-SEP-DGB-2024-09882')}
+                {selectedPortalLevel === 'universidad' ? 'Campus Digital Universitario' : (institutionalInfo?.rvoe || 'Acuerdo No. 202664BA')}
               </span>
             </div>
 
@@ -733,7 +733,7 @@ export default function LoginScreen() {
             © {new Date().getFullYear()} <strong className="text-slate-200 font-semibold">{institutionalInfo?.schoolName || 'Instituto Peninsular del Sur'}</strong> · Clave de Centro de Trabajo SEP: <strong className="text-pink-300 font-mono">23PBH0091X</strong>
           </div>
           <div className="flex items-center gap-3 text-slate-400">
-            <span>RVOE: {institutionalInfo?.rvoe || 'RVOE-SEP-DGB-2024-09882'}</span>
+            <span>{selectedPortalLevel === 'universidad' ? 'Incorporación Oficial SEP' : `Acuerdo RVOE: ${institutionalInfo?.rvoe || '202664BA'}`}</span>
             <span>•</span>
             <span className="text-emerald-400 flex items-center gap-1 font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />

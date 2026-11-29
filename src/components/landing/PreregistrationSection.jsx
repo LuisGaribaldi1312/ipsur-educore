@@ -46,8 +46,8 @@ export default function PreregistrationSection() {
     studentPhone: '',
     studentEmail: '',
     birthDate: '',
-    program: 'Bachillerato en Comunicación',
-    modality: 'Modalidad Modular (1 día/semana)',
+    program: 'Bachillerato en Dibujo Arquitectónico y de Construcción',
+    modality: '100% en Línea con Asesorías Presenciales',
     
     // Address
     street: '',
@@ -313,8 +313,8 @@ export default function PreregistrationSection() {
       studentPhone: '',
       studentEmail: '',
       birthDate: '',
-      program: level === 'prepa' ? 'Bachillerato en Comunicación' : 'Licenciatura en Administración de Empresas',
-      modality: level === 'prepa' ? 'Modalidad Modular (1 día/semana)' : 'Modalidad Ejecutiva Sabatina',
+      program: level === 'prepa' ? 'Bachillerato en Dibujo Arquitectónico y de Construcción' : 'Licenciatura en Pedagogía',
+      modality: level === 'prepa' ? '100% en Línea con Asesorías Presenciales' : 'Modalidad Ejecutiva Sabatina',
       street: '',
       colonia: '',
       postalCode: '',
@@ -366,8 +366,8 @@ export default function PreregistrationSection() {
                     setLevel('prepa');
                     setFormData((prev) => ({
                       ...prev,
-                      program: 'Bachillerato en Comunicación',
-                      modality: 'Modalidad Modular (1 día/semana)'
+                      program: 'Bachillerato en Dibujo Arquitectónico y de Construcción',
+                      modality: '100% en Línea con Asesorías Presenciales'
                     }));
                   }}
                   className={`flex-1 py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer ${
@@ -386,7 +386,7 @@ export default function PreregistrationSection() {
                     setLevel('universidad');
                     setFormData((prev) => ({
                       ...prev,
-                      program: 'Licenciatura en Administración de Empresas',
+                      program: 'Licenciatura en Pedagogía',
                       modality: 'Modalidad Ejecutiva Sabatina'
                     }));
                   }}
@@ -503,37 +503,19 @@ export default function PreregistrationSection() {
                     >
                       {level === 'prepa' ? (
                         <>
-                          <option value="Bachillerato en Comunicación">Bachillerato en Comunicación (Producción Digital)</option>
-                          <option value="Bachillerato en Administración">Bachillerato en Administración (Empresas & Finanzas)</option>
-                          <option value="Bachillerato en Dibujo Arquitectónico">Bachillerato en Dibujo Arquitectónico y Construcción</option>
-                          <option value="Bachillerato General">Bachillerato General (2 Años Propedéutico)</option>
+                          <option value="Bachillerato en Dibujo Arquitectónico y de Construcción">Bachillerato en Dibujo Arquitectónico y de Construcción</option>
+                          <option value="Bachillerato en Comunicación">Bachillerato en Comunicación</option>
+                          <option value="Bachillerato en Administración">Bachillerato en Administración</option>
                         </>
                       ) : (
                         <>
-                          <optgroup label="Licenciaturas (3 Años · Cuatrimestral)">
-                            <option value="Licenciatura en Administración de Empresas">Lic. en Administración de Empresas</option>
-                            <option value="Licenciatura en Derecho">Lic. en Derecho</option>
-                            <option value="Licenciatura en Contaduría">Lic. en Contaduría</option>
-                            <option value="Licenciatura en Pedagogía">Lic. en Pedagogía</option>
-                            <option value="Licenciatura en Seguridad Pública">Lic. en Seguridad Pública</option>
-                            <option value="Licenciatura en Diseño y Comunicación Digital">Lic. en Diseño y Comunicación Digital</option>
-                            <option value="Licenciatura en Ciencias del Deporte">Lic. en Ciencias del Deporte</option>
-                            <option value="Licenciatura en Psicología">Lic. en Psicología</option>
+                          <optgroup label="Licenciatura Oficial (3 Años)">
+                            <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía</option>
                           </optgroup>
-                          <optgroup label="Ingenierías (3 Años · Cuatrimestral)">
+                          <optgroup label="Ingenierías Oficiales (3 Años y 4 Meses)">
                             <option value="Ingeniería Civil">Ingeniería Civil</option>
                             <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
-                            <option value="Ingeniería Mecánica Automotriz">Ingeniería Mecánica Automotriz</option>
-                          </optgroup>
-                          <optgroup label="Maestrías de Posgrado">
-                            <option value="Maestría en Administración y Alta Dirección (MBA)">MBA Administración y Alta Dirección</option>
-                            <option value="Maestría en Juicios Orales">Maestría en Juicios Orales</option>
-                            <option value="Maestría en Amparo">Maestría en Amparo</option>
-                            <option value="Maestría en Educación">Maestría en Educación</option>
-                            <option value="Maestría en Calidad Educativa">Maestría en Calidad Educativa</option>
-                            <option value="Maestría en Comercialización Inmobiliaria">Comercialización Inmobiliaria</option>
-                            <option value="Maestría en Interiorismo y Decoración">Interiorismo y Decoración</option>
-                            <option value="Maestría en Gobierno y Administración Pública">Gobierno y Administración Pública</option>
+                            <option value="Ingeniería Mecánica Automotriz">Ingeniería en Mecánica Automotriz</option>
                           </optgroup>
                         </>
                       )}
@@ -551,14 +533,11 @@ export default function PreregistrationSection() {
                     >
                       {level === 'prepa' ? (
                         <>
-                          <option value="Modalidad Modular (1 día/semana)">Modalidad Modular (Presencial Intensivo 1 día a la semana)</option>
-                          <option value="Modalidad Mixta (Virtual + Presencial)">Modalidad Mixta (Campus Virtual + Asesorías Presenciales)</option>
-                          <option value="Prepa 100% en Línea">Prepa 100% en Línea (Campus EDUCORE 24/7)</option>
+                          <option value="100% en Línea con Asesorías Presenciales">100% en Línea con Asesorías Presenciales (Plantel Centro)</option>
                         </>
                       ) : (
                         <>
-                          <option value="Modalidad Ejecutiva Sabatina">Modalidad Ejecutiva (Sábados intensivo para trabajadores)</option>
-                          <option value="Modalidad Mixta Nocturna/Virtual">Modalidad Mixta (Virtual con sesiones periódicas)</option>
+                          <option value="Modalidad Ejecutiva Sabatina">Modalidad Ejecutiva (Sábados intensivo)</option>
                           <option value="Universidad 100% en Línea">Universidad 100% en Línea (Campus EDUCORE)</option>
                         </>
                       )}

@@ -1028,7 +1028,7 @@ export function AppProvider({ children }) {
       ),
       avatar: `https://images.unsplash.com/photo-${role === 'student' ? '1539571696357-5a69c17a67c6' : '1573496359142-b8d87734a5a2'}?w=150&auto=format&fit=crop&q=80`,
       matricula: matricula?.trim() || `${assignedLevel === 'universidad' ? 'UNI' : 'IPS'}-${role.substring(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
-      specialty: specialty || (assignedLevel === 'universidad' ? 'Licenciatura' : 'Bachillerato General'),
+      specialty: specialty || (assignedLevel === 'universidad' ? 'Licenciatura' : 'Bachillerato en Dibujo Arquitectónico'),
       shift: shift || 'En Línea',
       phone: phone || '+52 (998) 845-2100',
       createdAt: new Date().toISOString(),

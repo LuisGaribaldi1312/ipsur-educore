@@ -268,7 +268,7 @@ export default function CreateClassroomModal({ isOpen, onClose }) {
                       <BookOpen className={`w-4 h-4 flex-shrink-0 ${level === 'prepa' ? 'text-ipsur-pink-600' : 'text-slate-400'}`} />
                       <div className="min-w-0">
                         <span className="text-xs block font-bold truncate">Prepa en Línea IPSUR</span>
-                        <span className="text-[10px] text-slate-500 block">Bachillerato General</span>
+                        <span className="text-[10px] text-slate-500 block">Bachillerato IPSUR</span>
                       </div>
                     </button>
 

@@ -376,8 +376,8 @@ export default function CoordinatorDashboard({ onSelectClassroom }) {
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed">
               {selectedPortalLevel === 'universidad'
-                ? 'Seguimiento a aspirantes de Licenciaturas e Ingenierías, cotejo de documentación y lector QR oficial.'
-                : 'Seguimiento a aspirantes de Bachillerato General SEP, cotejo de documentación y lector QR oficial.'}
+                ? 'Seguimiento a aspirantes de Licenciatura e Ingenierías, cotejo de documentación y lector QR oficial.'
+                : 'Seguimiento a aspirantes de Bachillerato IPSUR, cotejo de documentación y lector QR oficial.'}
             </p>
           </div>
         </div>
@@ -700,7 +700,7 @@ export default function CoordinatorDashboard({ onSelectClassroom }) {
           </div>
 
           <div className="pt-2 text-right border-t border-slate-100 text-[10px] text-slate-400">
-            Clave RVOE Oficial: SEP-DGB-2024-09882
+            Clave Acuerdo RVOE Oficial: 202664BA
           </div>
         </div>
 

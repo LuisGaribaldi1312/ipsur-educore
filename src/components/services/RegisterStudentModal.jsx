@@ -21,7 +21,7 @@ export default function RegisterStudentModal({ isOpen, onClose }) {
   const [matricula, setMatricula] = useState(`${isUniv ? 'IUPS' : 'IPS'}-${new Date().getFullYear()}-${Math.floor(100 + Math.random() * 900)}`);
   const [group, setGroup] = useState(isUniv ? 'Grupo UNIV-101' : 'Grupo 2° B');
   const [phone, setPhone] = useState('');
-  const [gradeLevel, setGradeLevel] = useState(isUniv ? 'Licenciatura - 1er Cuatrimestre' : 'Bachillerato General - 2do Semestre');
+  const [gradeLevel, setGradeLevel] = useState(isUniv ? 'Licenciatura - 1er Cuatrimestre' : 'Bachillerato Técnico - 2do Semestre');
   const [password, setPassword] = useState(isUniv ? 'iupsAlumno2026*' : 'ipsurAlumno2026*');
 
   if (!isOpen) return null;

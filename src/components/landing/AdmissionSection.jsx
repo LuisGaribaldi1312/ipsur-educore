@@ -299,37 +299,19 @@ export default function AdmissionSection() {
                     <option value="">Selecciona una opción...</option>
                     {selectedLevel === 'prepa' ? (
                       <>
+                        <option value="Bachillerato en Dibujo Arquitectónico y de Construcción">Bachillerato en Dibujo Arquitectónico y de Construcción</option>
                         <option value="Bachillerato en Comunicación">Bachillerato en Comunicación</option>
                         <option value="Bachillerato en Administración">Bachillerato en Administración</option>
-                        <option value="Bachillerato en Dibujo Arquitectónico">Bachillerato en Dibujo Arquitectónico y Construcción</option>
-                        <option value="Bachillerato General">Bachillerato General</option>
                       </>
                     ) : (
                       <>
-                        <optgroup label="Licenciaturas (3 Años)">
-                          <option value="Licenciatura en Administración">Licenciatura en Administración</option>
-                          <option value="Licenciatura en Derecho">Licenciatura en Derecho</option>
-                          <option value="Licenciatura en Contaduría">Licenciatura en Contaduría</option>
+                        <optgroup label="Licenciatura">
                           <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía</option>
-                          <option value="Licenciatura en Seguridad Pública">Licenciatura en Seguridad Pública</option>
-                          <option value="Licenciatura en Diseño y Comunicación Digital">Diseño y Comunicación Digital</option>
-                          <option value="Licenciatura en Ciencias del Deporte">Ciencias del Deporte</option>
-                          <option value="Licenciatura en Psicología">Psicología</option>
                         </optgroup>
-                        <optgroup label="Ingenierías (3 Años)">
+                        <optgroup label="Ingenierías">
                           <option value="Ingeniería Civil">Ingeniería Civil</option>
                           <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
-                          <option value="Ingeniería Mecánica Automotriz">Ingeniería Mecánica Automotriz</option>
-                        </optgroup>
-                        <optgroup label="Maestrías (Posgrados)">
-                          <option value="Maestría en Administración y Alta Dirección MBA">MBA Administración y Alta Dirección</option>
-                          <option value="Maestría en Juicios Orales">Maestría en Juicios Orales</option>
-                          <option value="Maestría en Amparo">Maestría en Amparo</option>
-                          <option value="Maestría en Educación">Maestría en Educación</option>
-                          <option value="Maestría en Calidad Educativa">Maestría en Calidad Educativa</option>
-                          <option value="Maestría en Comercialización Inmobiliaria">Comercialización Inmobiliaria</option>
-                          <option value="Maestría en Interiorismo y Decoración">Interiorismo y Decoración</option>
-                          <option value="Maestría en Gobierno y Administración Pública">Gobierno y Administración Pública</option>
+                          <option value="Ingeniería en Mecánica Automotriz">Ingeniería en Mecánica Automotriz</option>
                         </optgroup>
                       </>
                     )}

@@ -223,7 +223,7 @@ export default function LandingNavbar() {
                       </div>
                       <div>
                         <span className="text-[10px] font-bold text-ipsur-pink-600 uppercase tracking-wide block">
-                          Bachillerato General SEP
+                          Bachillerato Oficial SEP
                         </span>
                         <h4 className="text-xs font-black text-slate-900 group-hover:text-ipsur-pink-600">
                           Prepa en Línea IPSUR
@@ -248,7 +248,7 @@ export default function LandingNavbar() {
                       </div>
                       <div>
                         <span className="text-[10px] font-bold text-sky-600 uppercase tracking-wide block">
-                          Licenciaturas & Posgrados
+                          Licenciatura & Ingenierías
                         </span>
                         <h4 className="text-xs font-black text-slate-900 group-hover:text-sky-600">
                           IUPS Universidad en Línea

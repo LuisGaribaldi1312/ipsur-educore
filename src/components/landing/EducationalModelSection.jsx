@@ -36,14 +36,14 @@ export default function EducationalModelSection() {
     },
     {
       icon: Clock,
-      title: 'Modalidad Modular & Ejecutiva',
-      desc: '¡Estudia sin tener que dejar de trabajar! Modalidad Modular de 1 día a la semana en Prepa y esquemas ejecutivos cuatrimestrales en Universidad IUPS.',
+      title: '100% en Línea con Asesorías Presenciales',
+      desc: '¡Estudia sin tener que dejar de trabajar! Prepa 100% en línea con acompañamiento presencial en plantel y esquemas cuatrimestrales flexibles en IUPS.',
       color: 'pink'
     },
     {
       icon: ShieldCheck,
       title: 'Validez Oficial SEP Garantizada',
-      desc: 'Todos nuestros planes cuentan con RVOE oficial SEP federal y estatal. Tu certificado de prepa, título y cédula profesional universitaria tienen validez nacional.',
+      desc: 'Bachillerato oficial con Acuerdo No. 202664BA y carreras universitarias con respaldo institucional SEP. Tu preparación cuenta con validez oficial.',
       color: 'blue'
     },
     {

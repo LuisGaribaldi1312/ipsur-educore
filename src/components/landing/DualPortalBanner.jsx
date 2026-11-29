@@ -76,15 +76,15 @@ export default function DualPortalBanner() {
               <div className="space-y-2.5 pt-4 border-t border-slate-200/80 text-xs text-slate-700 mb-8 font-medium">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-ipsur-pink-600 flex-shrink-0" />
-                  <span>4 Especialidades: Comunicación, Administración, Dibujo y General</span>
+                  <span>3 Programas: Dibujo Arquitectónico, Comunicación y Administración</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-ipsur-pink-600 flex-shrink-0" />
-                  <span>Modalidad Modular de 1 día/semana y 100% en Línea</span>
+                  <span>Modalidad 100% en Línea con Asesorías Presenciales</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-ipsur-pink-600 flex-shrink-0" />
-                  <span>Validez oficial SEP en todo México para entrar a cualquier universidad</span>
+                  <span>Acuerdo RVOE No. 202664BA con validez oficial SEP</span>
                 </div>
               </div>
             </div>
@@ -105,7 +105,7 @@ export default function DualPortalBanner() {
             <div>
               <div className="flex items-center justify-between mb-5">
                 <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-sky-800 bg-sky-100 border border-sky-200 px-3.5 py-1 rounded-full">
-                  Nivel Superior · Licenciaturas & Posgrados
+                  Nivel Superior · Licenciatura e Ingenierías
                 </span>
                 <span className="text-xs font-mono font-bold text-slate-400">Portal 02</span>
               </div>
@@ -126,21 +126,21 @@ export default function DualPortalBanner() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6 font-normal">
-                Campus universitario oficial para estudiantes de carreras profesionales, ingenierías y posgrados. Accede a tus cátedras magistrales, biblioteca digital y seguimiento de titulación.
+                Campus universitario oficial para estudiantes de carreras profesionales e ingenierías. Accede a tus cátedras, biblioteca digital y seguimiento académico en tiempo real.
               </p>
 
               <div className="space-y-2.5 pt-4 border-t border-slate-200/80 text-xs text-slate-700 mb-8 font-medium">
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                  <span>8 Licenciaturas (Derecho, Administración, Contaduría, Psicología...)</span>
+                  <span>Licenciatura en Pedagogía</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                  <span>3 Ingenierías (Civil, Eléctrica, Mecánica) y 8 Maestrías oficiales</span>
+                  <span>3 Ingenierías: Civil, Eléctrica y en Mecánica Automotriz</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-sky-600 flex-shrink-0" />
-                  <span>RVOE SEP Incorporado para emisión de cédula profesional federal</span>
+                  <span>Programas con respaldo y lineamientos oficiales SEP</span>
                 </div>
               </div>
             </div>

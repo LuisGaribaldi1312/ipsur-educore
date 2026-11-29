@@ -71,19 +71,16 @@ export default function LandingFooter() {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
+                <a href="#oferta" className="hover:text-white transition">Bachillerato en Dibujo Arquitectónico y Construcción</a>
+              </li>
+              <li>
                 <a href="#oferta" className="hover:text-white transition">Bachillerato en Comunicación</a>
               </li>
               <li>
                 <a href="#oferta" className="hover:text-white transition">Bachillerato en Administración</a>
               </li>
               <li>
-                <a href="#oferta" className="hover:text-white transition">Bachillerato en Dibujo Arquitectónico</a>
-              </li>
-              <li>
-                <a href="#oferta" className="hover:text-white transition">Bachillerato General (2 Años)</a>
-              </li>
-              <li>
-                <a href="#modelo" className="hover:text-white transition">Modalidad Modular (1 día/semana)</a>
+                <a href="#modelo" className="hover:text-white transition">100% en Línea con Asesorías Presenciales</a>
               </li>
               <li className="pt-1">
                 <a 
@@ -125,16 +122,19 @@ export default function LandingFooter() {
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#oferta" className="hover:text-white transition">8 Licenciaturas (Derecho, Administración...)</a>
+                <a href="#oferta" className="hover:text-white transition">Licenciatura en Pedagogía</a>
               </li>
               <li>
-                <a href="#oferta" className="hover:text-white transition">3 Ingenierías (Civil, Eléctrica, Mecánica)</a>
+                <a href="#oferta" className="hover:text-white transition">Ingeniería Civil</a>
               </li>
               <li>
-                <a href="#oferta" className="hover:text-white transition">8 Maestrías Oficiales de Posgrado</a>
+                <a href="#oferta" className="hover:text-white transition">Ingeniería Eléctrica</a>
               </li>
               <li>
-                <a href="#modelo" className="hover:text-white transition">Modalidad Ejecutiva sin Dejar de Trabajar</a>
+                <a href="#oferta" className="hover:text-white transition">Ingeniería en Mecánica Automotriz</a>
+              </li>
+              <li>
+                <a href="#modelo" className="hover:text-white transition">Modalidad Ejecutiva & En Línea</a>
               </li>
               <li>
                 <a href="#modelo" className="hover:text-white transition">Cátedras con Catedráticos de Posgrado</a>

@@ -143,7 +143,7 @@ export default function AboutUsSection() {
                   </div>
 
                   <div className="mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-pink-100">
-                    <span className="font-semibold">Bachillerato General SEP</span>
+                    <span className="font-semibold">Bachillerato Oficial · {PREPA_DATA.rvoe}</span>
                     <button
                       type="button"
                       onClick={() => goToPortalApp('prepa')}

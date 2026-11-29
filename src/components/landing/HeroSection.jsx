@@ -48,7 +48,7 @@ export default function HeroSection() {
             <span className="text-slate-300">•</span>
             <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Validez Oficial SEP · RVOE</span>
+              <span>Validez Oficial SEP · Acuerdo RVOE Bachillerato 202664BA</span>
             </span>
           </div>
         </div>
@@ -73,7 +73,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="text-sm sm:text-base xl:text-lg text-slate-600 max-w-2xl leading-relaxed font-normal mx-auto lg:mx-0">
-              Estudia tu preparatoria en modalidad modular de 1 día a la semana o cursa tu licenciatura, ingeniería o maestría 100% en línea. Diseñado para jóvenes y trabajadores que buscan superarse sin descuidar su empleo.
+              Estudia tu preparatoria 100% en línea con asesorías presenciales o cursa tu licenciatura o ingeniería en IUPS. Diseñado para jóvenes y trabajadores que buscan superarse sin descuidar su empleo.
             </p>
 
             {/* Direct Portal Access Highlight Cards (The user's key request) */}
@@ -222,7 +222,7 @@ export default function HeroSection() {
                 </div>
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Acreditación Oficial</span>
-                  <span className="text-xs font-black text-slate-900">RVOE SEP Federal & Estatal</span>
+                  <span className="text-xs font-black text-slate-900">Acuerdo Bachillerato 202664BA</span>
                 </div>
               </div>
 
@@ -247,21 +247,21 @@ export default function HeroSection() {
         <div className="mt-12 sm:mt-16 p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-black font-display text-[#0A1128]">+5,200</span>
-            <span className="text-xs font-bold text-slate-600 block">Alumnos Egresados</span>
-            <span className="text-[11px] text-slate-400 font-medium">Con certificado y título oficial</span>
+            <span className="text-2xl sm:text-3xl font-black font-display text-[#0A1128]">+500</span>
+            <span className="text-xs font-bold text-slate-600 block">Alumnos Graduados</span>
+            <span className="text-[11px] text-slate-400 font-medium">Más de 500 alumnos graduados en total</span>
           </div>
 
           <div className="space-y-1">
             <span className="text-2xl sm:text-3xl font-black font-display text-ipsur-pink-600">100%</span>
             <span className="text-xs font-bold text-slate-600 block">Validez Oficial SEP</span>
-            <span className="text-[11px] text-slate-400 font-medium">Reconocimiento nacional RVOE</span>
+            <span className="text-[11px] text-slate-400 font-medium">Acuerdo RVOE No. 202664BA</span>
           </div>
 
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-black font-display text-sky-600">23</span>
+            <span className="text-2xl sm:text-3xl font-black font-display text-sky-600">7</span>
             <span className="text-xs font-bold text-slate-600 block">Programas Educativos</span>
-            <span className="text-[11px] text-slate-400 font-medium">4 Bachilleratos y 19 Carreras</span>
+            <span className="text-[11px] text-slate-400 font-medium">3 Bachilleratos y 4 Carreras</span>
           </div>
 
           <div className="space-y-1">

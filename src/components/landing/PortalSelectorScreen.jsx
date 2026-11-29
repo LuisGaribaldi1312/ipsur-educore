@@ -150,7 +150,7 @@ export default function PortalSelectorScreen() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-ipsur-pink-400 flex-shrink-0" />
-                <span>Modalidad Modular Intensiva, Mixta y Virtual</span>
+                <span>Modalidad 100% en Línea con Asesorías Presenciales</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-ipsur-pink-400 flex-shrink-0" />
@@ -176,7 +176,7 @@ export default function PortalSelectorScreen() {
             {/* Top Badge */}
             <div className="flex items-center justify-between gap-2 mb-6">
               <span className="text-[10px] font-black uppercase tracking-wider text-sky-400 bg-sky-950/60 border border-sky-800/60 px-3 py-1 rounded-full shadow-xs">
-                Educación Superior · Licenciaturas & Posgrados
+                Educación Superior · Licenciatura e Ingenierías
               </span>
               <span className="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]" />
             </div>
@@ -199,7 +199,7 @@ export default function PortalSelectorScreen() {
 
             {/* Description */}
             <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
-              Campus virtual universitario del IUPS. Diseñado para estudiar y avanzar profesionalmente sin dejar de trabajar. 8 Licenciaturas, 3 Ingenierías y 8 Maestrías con RVOE SEP.
+              Campus virtual universitario del IUPS. Diseñado para estudiar y avanzar profesionalmente sin dejar de trabajar. Licenciatura en Pedagogía y 3 Ingenierías con respaldo oficial SEP.
             </p>
 
             {/* Highlights List */}

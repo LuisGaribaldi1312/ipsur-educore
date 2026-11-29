@@ -306,8 +306,8 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
               </h2>
               <p className="text-xs text-slate-300">
                 {selectedPortalLevel === 'universidad'
-                  ? 'Padrón exclusivo de Educación Superior y Posgrados. Cotejo de documentos y lector de fichas QR.'
-                  : 'Padrón exclusivo de Bachillerato General SEP. Cotejo de documentos y lector de fichas QR.'}
+                  ? 'Padrón exclusivo de Licenciatura e Ingenierías. Cotejo de documentos y lector de fichas QR.'
+                  : 'Padrón exclusivo de Bachillerato IPSUR. Cotejo de documentos y lector de fichas QR.'}
               </p>
             </div>
           </div>
