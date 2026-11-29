@@ -1,90 +1,128 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, ShieldCheck } from 'lucide-react';
+import { ShieldCheck, Sparkles } from 'lucide-react';
 
 export default function AppSplashScreen({ onFinish }) {
   const [isFadingOut, setIsFadingOut] = useState(false);
 
   useEffect(() => {
-    // Dynamic loading effect runs for 1.4 seconds then smoothly transitions to Login Screen
+    // Dynamic smooth loading timer (1.6s display, then 300ms fade transition)
     const timer = setTimeout(() => {
       setIsFadingOut(true);
       setTimeout(() => {
         if (onFinish) onFinish();
-      }, 250);
-    }, 1400);
+      }, 300);
+    }, 1600);
 
     return () => clearTimeout(timer);
   }, [onFinish]);
 
   return (
     <div 
-      className={`fixed inset-0 z-[100000] flex flex-col items-center justify-center bg-[#060814] text-white transition-opacity duration-300 select-none overflow-hidden ${
+      className={`fixed inset-0 z-[100000] flex flex-col items-center justify-center bg-[#050814] text-white transition-opacity duration-300 select-none overflow-hidden ${
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      {/* Dynamic Ambient Background Glows */}
-      <div className="absolute top-1/4 -left-20 w-72 h-72 bg-indigo-600/20 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-20 w-72 h-72 bg-ipsur-pink-600/20 rounded-full blur-[100px] pointer-events-none" />
+      {/* Dynamic Ambient Background Glows in Official Brand Colors */}
+      <div className="absolute top-1/4 -left-20 w-80 h-80 bg-[#0284C7]/20 rounded-full blur-[110px] pointer-events-none animate-pulse" />
+      <div className="absolute bottom-1/4 -right-20 w-80 h-80 bg-[#E6007E]/20 rounded-full blur-[110px] pointer-events-none animate-pulse" />
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{
+        backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+        backgroundSize: '24px 24px'
+      }} />
 
-      {/* Central Content */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6 animate-splash-fade-in">
+      {/* Central Content Card */}
+      <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-lg w-full animate-splash-fade-in">
         
-        {/* Animated App Icon with Pulsing Ambient Ring */}
-        <div className="relative mb-6">
-          {/* Glowing expanding pulse rings */}
-          <div className="absolute -inset-3 rounded-3xl bg-gradient-to-r from-ipsur-pink-500/30 to-indigo-500/30 blur-xl animate-pulse" />
-          <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-ipsur-pink-500/40 via-purple-500/40 to-indigo-500/40 opacity-70 animate-ping duration-1000" />
+        {/* Unified Official Emblem Plaque */}
+        <div className="relative mb-6 group">
+          {/* Ambient Multi-Color Halo */}
+          <div className="absolute -inset-2 rounded-3xl bg-gradient-to-r from-[#E6007E]/40 via-purple-500/30 to-[#0284C7]/40 blur-xl opacity-80 animate-pulse" />
 
-          {/* Icon Box */}
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.8)] border border-white/20 bg-[#070B1E] p-1">
-            <img 
-              src="/icon-512.png" 
-              alt="IPSUR EDUCORE" 
-              className="w-full h-full object-cover rounded-[22px] transform transition-transform duration-700 hover:scale-105"
-            />
+          {/* Luxury White Institutional Badge Container */}
+          <div className="relative bg-white rounded-3xl p-4 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.85)] border-2 border-white/90 flex flex-col items-center gap-3">
+            
+            {/* The Two Official Logos Side by Side */}
+            <div className="flex items-center justify-center gap-3 sm:gap-5 px-2">
+              <div className="h-12 sm:h-14 w-auto flex items-center justify-center">
+                <img 
+                  src="/logo-ipsur.jpg" 
+                  alt="IPSUR Bachillerato Oficial" 
+                  className="h-full w-auto object-contain filter drop-shadow-xs"
+                />
+              </div>
+
+              {/* Vertical Gradient Brand Divider */}
+              <div className="h-10 sm:h-12 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7]" />
+
+              <div className="h-12 sm:h-14 w-auto flex items-center justify-center">
+                <img 
+                  src="/logo-iups.jpg" 
+                  alt="IUPS Universidad Oficial" 
+                  className="h-full w-auto object-contain filter drop-shadow-xs"
+                />
+              </div>
+            </div>
+
+            {/* Micro Strip: Prepa & Universidad */}
+            <div className="w-full pt-2 border-t border-slate-100 flex items-center justify-between text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-slate-500 px-1">
+              <span className="text-[#E6007E]">IPSUR · Preparatoria</span>
+              <span className="text-slate-300">•</span>
+              <span className="text-[#0284C7]">IUPS · Universidad</span>
+            </div>
           </div>
         </div>
 
-        {/* Brand Typography with Animated Gradient Sheen */}
-        <h1 className="font-display font-black text-2xl sm:text-3xl text-white tracking-wider">
-          IPSUR <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-pink-300 to-indigo-300">EDUCORE</span>
-        </h1>
+        {/* EDUCORE Signature Monogram */}
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-[0.2em] text-pink-300 shadow-inner">
+            <Sparkles className="w-3 h-3 text-pink-400" />
+            <span>Sistema Escolar Digital</span>
+          </div>
 
-        <p className="text-xs sm:text-sm text-slate-400 font-medium mt-1 tracking-wide">
-          Campus Virtual & Sistema Académico
-        </p>
+          <h1 className="font-display font-black text-3xl sm:text-4xl text-white tracking-[0.25em] leading-tight">
+            EDU<span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E6007E] via-pink-400 to-[#0284C7]">CORE</span>
+          </h1>
 
-        {/* Micro Accreditation Badge */}
-        <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] text-pink-200 font-bold">
+          <p className="text-xs sm:text-sm text-slate-300 font-medium tracking-wide">
+            Campus Virtual & Plataforma Integral de Aprendizaje
+          </p>
+
+          <p className="text-xs text-pink-300/90 italic font-serif mt-1">
+            "La educación es el camino"
+          </p>
+        </div>
+
+        {/* Accreditation Seal */}
+        <div className="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/60 border border-emerald-700/60 text-[10px] text-emerald-300 font-bold">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Instituto Peninsular del Sur · RVOE SEP</span>
+          <span>Validez Oficial SEP · Quintana Roo</span>
         </div>
 
-        {/* Sleek Bottom Loading Line */}
-        <div className="mt-8 w-44 h-1 bg-white/10 rounded-full overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-indigo-500 via-ipsur-pink-500 to-emerald-400 rounded-full animate-splash-progress" />
+        {/* Bottom Loading Progress Bar */}
+        <div className="mt-7 w-48 sm:w-56 h-1.5 bg-white/10 rounded-full overflow-hidden p-0.5">
+          <div className="h-full bg-gradient-to-r from-[#E6007E] via-purple-500 to-[#0284C7] rounded-full animate-splash-progress" />
         </div>
 
-        <p className="text-[10px] text-slate-500 font-mono mt-2 animate-pulse">
-          Iniciando plataforma educativa...
+        <p className="text-[11px] text-slate-400 font-mono mt-2.5 animate-pulse">
+          Iniciando servicios académicos...
         </p>
       </div>
 
-      {/* Embedded Animation Styles */}
+      {/* Animation Keyframes */}
       <style>{`
         @keyframes splashFadeIn {
           0% {
             opacity: 0;
-            transform: scale(0.92);
+            transform: scale(0.94) translateY(8px);
           }
           100% {
             opacity: 1;
-            transform: scale(1);
+            transform: scale(1) translateY(0);
           }
         }
         @keyframes splashProgress {
           0% { width: 0%; transform: translateX(-100%); }
-          50% { width: 70%; transform: translateX(20%); }
+          50% { width: 75%; transform: translateX(10%); }
           100% { width: 100%; transform: translateX(0); }
         }
         .animate-splash-fade-in {

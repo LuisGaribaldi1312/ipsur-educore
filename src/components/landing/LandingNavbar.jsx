@@ -49,8 +49,8 @@ export default function LandingNavbar() {
     { label: 'Quiénes Somos', href: '#nosotros' },
     { label: 'Oferta Académica', href: '#oferta' },
     { label: 'Modelo en Línea', href: '#modelo' },
-    { label: 'Preinscripción Web', href: '#preinscripcion', badge: 'Ficha QR' },
-    { label: 'Admisiones & Contacto', href: '#admisiones' }
+    { label: 'Preinscripción', href: '#preinscripcion', badge: 'Ficha QR' },
+    { label: 'Admisiones', href: '#admisiones' }
   ];
 
   const handleLinkClick = (e, href) => {
@@ -125,40 +125,40 @@ export default function LandingNavbar() {
         <a 
           href="#inicio" 
           onClick={(e) => handleLinkClick(e, '#inicio')}
-          className="flex items-center gap-3 group cursor-pointer"
+          className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer flex-shrink-0"
           title="IPSUR e IUPS - Plataforma Oficial"
         >
-          <div className="flex items-center gap-2 sm:gap-3 bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition-all">
+          <div className="flex items-center gap-2 sm:gap-3 bg-white px-2.5 sm:px-3 py-1.5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-slate-300 transition-all">
             <img 
               src="/logo-ipsur.jpg" 
               alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
-              className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
             />
-            <div className="h-7 sm:h-9 w-[1.5px] bg-slate-300" />
+            <div className="h-6 sm:h-7 w-[1.5px] bg-slate-300 flex-shrink-0" />
             <img 
               src="/logo-iups.jpg" 
               alt="IUPS Instituto Universitario Peninsular del Sur" 
-              className="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
             />
           </div>
           <div className="hidden 2xl:flex flex-col">
-            <span className="text-[10px] font-black uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 px-2.5 py-0.5 rounded-md border border-pink-200 w-fit">
-              Campus Virtual Oficial
+            <span className="text-[10px] font-black uppercase tracking-wider text-ipsur-pink-600 bg-pink-50 px-2 py-0.5 rounded-md border border-pink-200 w-fit">
+              Campus Oficial
             </span>
-            <span className="text-xs font-bold text-slate-600 block leading-tight mt-1">
-              IPSUR & IUPS Universidad
+            <span className="text-xs font-bold text-slate-700 block leading-tight mt-0.5">
+              IPSUR <span className="text-pink-600">·</span> IUPS
             </span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links - Larger Typography */}
-        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+        {/* Desktop Navigation Links - Centered & Responsive */}
+        <nav className="hidden xl:flex items-center justify-center flex-1 min-w-0 mx-2 gap-1 2xl:gap-2">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleLinkClick(e, link.href)}
-              className="px-3 xl:px-4 py-2.5 rounded-xl text-[14px] xl:text-[15px] font-extrabold text-slate-800 hover:text-ipsur-pink-600 hover:bg-pink-50/60 transition-all flex items-center gap-1.5 cursor-pointer tracking-tight"
+              className="px-2.5 2xl:px-3.5 py-2 rounded-xl text-[13.5px] 2xl:text-[14.5px] font-extrabold text-slate-700 hover:text-ipsur-pink-600 hover:bg-pink-50/70 transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap tracking-tight"
             >
               <span>{link.label}</span>
               {link.badge && (
@@ -171,7 +171,7 @@ export default function LandingNavbar() {
         </nav>
 
         {/* Right Area: Direct Portal Dropdown / Login Access */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           
           {/* PWA Mobile Quick Button */}
           {!isPwaInstalled && (
@@ -281,7 +281,7 @@ export default function LandingNavbar() {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition"
+            className="xl:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer"
             aria-label="Abrir Menú"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -291,7 +291,7 @@ export default function LandingNavbar() {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl space-y-4 animate-fadeIn">
+        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl space-y-4 animate-fadeIn">
           
           {/* Official Logos Header in Mobile Drawer */}
           <div className="flex items-center justify-center gap-3 p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
