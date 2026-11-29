@@ -130,13 +130,13 @@ export default function LandingNavbar() {
         >
           <div className="flex items-center gap-2 sm:gap-3 bg-white px-2.5 sm:px-3 py-1.5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-slate-300 transition-all">
             <img 
-              src="/logo-ipsur.jpg" 
+              src="/logo-ipsur.png" 
               alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
               className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
             />
             <div className="h-6 sm:h-7 w-[1.5px] bg-slate-300 flex-shrink-0" />
             <img 
-              src="/logo-iups.jpg" 
+              src="/logo-iups.png" 
               alt="IUPS Instituto Universitario Peninsular del Sur" 
               className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
             />
