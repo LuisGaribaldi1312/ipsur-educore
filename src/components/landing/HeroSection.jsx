@@ -202,21 +202,21 @@ export default function HeroSection() {
                 />
 
                 {/* Gradient bottom overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A1128]/95 via-[#0A1128]/50 to-transparent" />
 
-                {/* Bottom Photo Caption */}
-                <div className="absolute bottom-4 left-4 right-4 text-white">
+                {/* Photo Caption positioned cleanly above the bottom floating badge */}
+                <div className="absolute bottom-14 sm:bottom-16 left-4 sm:left-6 right-4 text-white z-10 pointer-events-none">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-pink-300 block">
                     Comunidad Estudiantil
                   </span>
-                  <p className="text-sm font-bold leading-tight drop-shadow">
+                  <p className="text-xs sm:text-sm font-bold leading-tight drop-shadow-md">
                     Formando líderes y profesionales en Playa del Carmen y todo México
                   </p>
                 </div>
               </div>
 
               {/* Floating Academic Trust Badge 1: Top Right */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white p-3 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3">
+              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white p-3 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3 z-20">
                 <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
                   <ShieldCheck className="w-5 h-5" />
                 </div>
@@ -227,13 +227,13 @@ export default function HeroSection() {
               </div>
 
               {/* Floating Academic Trust Badge 2: Bottom Left */}
-              <div className="absolute -bottom-5 -left-2 sm:-left-4 bg-white p-3 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-pink-100 text-ipsur-pink-600 flex items-center justify-center font-bold">
-                  <Laptop className="w-5 h-5" />
+              <div className="absolute -bottom-5 left-2 sm:left-4 bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-2.5 sm:gap-3 z-20">
+                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-pink-100 text-ipsur-pink-600 flex items-center justify-center font-bold flex-shrink-0">
+                  <Laptop className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Campus Virtual EDUCORE</span>
-                  <span className="text-xs font-black text-slate-900">Salas en Vivo & 24/7</span>
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block leading-none">Campus Virtual EDUCORE</span>
+                  <span className="text-xs font-black text-slate-900 mt-0.5 block leading-tight">Salas en Vivo & 24/7</span>
                 </div>
               </div>
 
