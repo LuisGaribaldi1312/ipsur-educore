@@ -57,17 +57,17 @@ export default function PortalSelectorScreen() {
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-white p-1.5 rounded-xl shadow-md">
+          <div className="flex items-center gap-2.5 py-1">
             <img 
-              src="/logo-ipsur.jpg" 
+              src="/logo-ipsur-outline.png" 
               alt="IPSUR Logo" 
-              className="h-8 w-auto object-contain"
+              className="h-9 sm:h-10 w-auto object-contain filter drop-shadow-md"
             />
-            <div className="h-6 w-[1.5px] bg-slate-300" />
+            <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-500 to-[#0284C7]" />
             <img 
-              src="/logo-iups.jpg" 
+              src="/logo-iups-outline.png" 
               alt="IUPS Logo" 
-              className="h-8 w-auto object-contain"
+              className="h-8 sm:h-9 w-auto object-contain filter drop-shadow-md"
             />
           </div>
           <div className="hidden sm:block text-left">
@@ -129,8 +129,8 @@ export default function PortalSelectorScreen() {
 
             {/* Logo Graphic */}
             <div className="flex items-center gap-4 mb-5">
-              <div className="h-16 w-36 rounded-2xl bg-white p-2 border border-pink-200 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
-                <img src="/logo-ipsur.jpg" alt="IPSUR Prepa" className="w-full h-full object-contain" />
+              <div className="h-16 w-40 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                <img src="/logo-ipsur-outline.png" alt="IPSUR Prepa" className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(230,0,126,0.3)]" />
               </div>
 
               <div>
@@ -145,7 +145,7 @@ export default function PortalSelectorScreen() {
 
             {/* Description */}
             <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
-              Acceso a la plataforma de Preparatoria para alumnos, docentes y coordinadores de IPSUR. Consulta tus 4 opciones de bachillerato, material didáctico, entregas y boleta oficial SEP.
+              Acceso a la plataforma de Preparatoria 100% en línea con asesorías presenciales para alumnos, docentes y coordinadores de IPSUR. Consulta tus 3 bachilleratos (Dibujo Arquitectónico y Construcción, Comunicación y Administración), material didáctico y boleta oficial SEP.
             </p>
 
             {/* Highlights List */}
@@ -189,8 +189,8 @@ export default function PortalSelectorScreen() {
 
             {/* Logo Graphic */}
             <div className="flex items-center gap-4 mb-5">
-              <div className="h-16 w-36 rounded-2xl bg-white p-2 border border-sky-200 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
-                <img src="/logo-iups.jpg" alt="IUPS Universidad" className="w-full h-full object-contain" />
+              <div className="h-16 w-40 flex items-center justify-center group-hover:scale-105 transition-transform duration-300 flex-shrink-0">
+                <img src="/logo-iups-outline.png" alt="IUPS Universidad" className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(2,132,199,0.3)]" />
               </div>
 
               <div>
@@ -205,7 +205,7 @@ export default function PortalSelectorScreen() {
 
             {/* Description */}
             <p className="text-xs text-slate-300 leading-relaxed mb-6 font-normal">
-              Campus virtual universitario del IUPS. Diseñado para estudiar y avanzar profesionalmente sin dejar de trabajar. Licenciatura en Pedagogía y 3 Ingenierías con respaldo oficial SEP.
+              Campus virtual universitario del IUPS. Diseñado para estudiar y avanzar profesionalmente sin dejar de trabajar. 4 carreras universitarias: Licenciatura en Pedagogía, Ingeniería Eléctrica, Ingeniería Civil e Ingeniería en Mecánica Automotriz.
             </p>
 
             {/* Highlights List */}

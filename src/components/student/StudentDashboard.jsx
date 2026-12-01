@@ -157,12 +157,12 @@ export default function StudentDashboard({ onSelectClassroom }) {
       {/* Student Executive Hero Banner */}
       <div className="bg-gradient-to-r from-[#0A0D1B] via-[#141B41] to-[#750042] rounded-3xl p-6 sm:p-9 text-white shadow-xl border border-white/10 relative overflow-hidden">
         <div className="relative z-10 max-w-3xl">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3.5 mb-3.5">
-            <div className="w-40 sm:w-48 h-16 sm:h-18 rounded-[20px] bg-white p-2.5 flex items-center justify-center border-2 border-white/90 shadow-[0_12px_32px_rgba(0,0,0,0.35)] flex-shrink-0 transition-transform duration-300 hover:scale-105">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+            <div className="w-44 sm:w-52 h-16 sm:h-20 flex items-center justify-center flex-shrink-0 transition-transform duration-300 hover:scale-105">
               <img 
-                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                 alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo Oficial' : 'IPSUR Logo Oficial'} 
-                className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(46,48,146,0.22)]" 
+                className="w-full h-full object-contain filter drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]" 
               />
             </div>
             <div>
@@ -216,11 +216,11 @@ export default function StudentDashboard({ onSelectClassroom }) {
         </div>
 
         {/* Decorative Transparent Watermark */}
-        <div className="absolute -right-4 -bottom-10 opacity-20 pointer-events-none hidden md:block">
+        <div className="absolute -right-4 -bottom-10 opacity-15 pointer-events-none hidden md:block">
           <img 
-            src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+            src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
             alt="Watermark Oficial" 
-            className="w-80 h-auto object-contain filter brightness-150 drop-shadow-2xl" 
+            className="w-80 h-auto object-contain filter drop-shadow-2xl" 
           />
         </div>
       </div>

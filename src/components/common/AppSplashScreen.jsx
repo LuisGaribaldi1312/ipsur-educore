@@ -122,54 +122,54 @@ export default function AppSplashScreen({ onFinish }) {
           {/* Subtle Ambient Glow Pill behind the logos (No solid white card) */}
           <div className="relative rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/10 p-5 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.6)] flex items-center justify-center gap-4 sm:gap-7 transition-all duration-300 hover:border-white/20">
             
-            {/* LOGO 1: PREPA EN LÍNEA IPSUR (Transparent PNG with crisp light typography) */}
+            {/* LOGO 1: PREPA EN LÍNEA IPSUR (Transparent PNG con contorno blanco) */}
             <div 
               onMouseEnter={() => setActiveLogo('ipsur')}
               onMouseLeave={() => setActiveLogo(null)}
               className={`flex-1 flex flex-col items-center justify-center p-2 rounded-2xl transition-all duration-300 cursor-pointer ${
                 activeLogo === 'ipsur' 
-                  ? 'scale-105 filter drop-shadow-[0_0_20px_rgba(230,0,126,0.55)]' 
-                  : 'hover:scale-102 filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]'
+                  ? 'scale-108 filter drop-shadow-[0_0_24px_rgba(230,0,126,0.65)]' 
+                  : 'hover:scale-105 filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]'
               }`}
               title="Prepa en Línea IPSUR · Bachillerato Oficial SEP"
             >
-              <div className="h-14 sm:h-16 md:h-18 w-auto flex items-center justify-center">
+              <div className="h-16 sm:h-20 md:h-22 w-auto flex items-center justify-center">
                 <img 
-                  src="/logo-ipsur-darkbg.png" 
+                  src="/logo-ipsur-outline.png" 
                   alt="IPSUR Bachillerato Oficial" 
                   className="h-full w-auto object-contain transition-transform duration-300"
                 />
               </div>
-              <span className={`text-[10px] font-black uppercase tracking-wider mt-2 transition-colors duration-200 ${
-                activeLogo === 'ipsur' ? 'text-[#E6007E]' : 'text-slate-400'
+              <span className={`text-[10px] font-black uppercase tracking-wider mt-2.5 transition-colors duration-200 ${
+                activeLogo === 'ipsur' ? 'text-[#E6007E]' : 'text-slate-300'
               }`}>
                 Bachillerato SEP
               </span>
             </div>
 
             {/* Elegant Vertical Luminous Gradient Divider */}
-            <div className="h-14 sm:h-16 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-white/30 to-[#0284C7] flex-shrink-0 opacity-80" />
+            <div className="h-16 sm:h-20 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-white/30 to-[#0284C7] flex-shrink-0 opacity-80" />
 
-            {/* LOGO 2: IUPS UNIVERSIDAD (Transparent PNG with crisp light typography) */}
+            {/* LOGO 2: IUPS UNIVERSIDAD (Transparent PNG con contorno blanco) */}
             <div 
               onMouseEnter={() => setActiveLogo('iups')}
               onMouseLeave={() => setActiveLogo(null)}
               className={`flex-1 flex flex-col items-center justify-center p-2 rounded-2xl transition-all duration-300 cursor-pointer ${
                 activeLogo === 'iups' 
-                  ? 'scale-105 filter drop-shadow-[0_0_20px_rgba(2,132,199,0.55)]' 
-                  : 'hover:scale-102 filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]'
+                  ? 'scale-108 filter drop-shadow-[0_0_24px_rgba(2,132,199,0.65)]' 
+                  : 'hover:scale-105 filter drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]'
               }`}
               title="IUPS Instituto Universitario Peninsular del Sur · Educación Superior"
             >
-              <div className="h-14 sm:h-16 md:h-18 w-auto flex items-center justify-center">
+              <div className="h-16 sm:h-20 md:h-22 w-auto flex items-center justify-center">
                 <img 
-                  src="/logo-iups-darkbg.png" 
+                  src="/logo-iups-outline.png" 
                   alt="IUPS Universidad Oficial" 
                   className="h-full w-auto object-contain transition-transform duration-300"
                 />
               </div>
-              <span className={`text-[10px] font-black uppercase tracking-wider mt-2 transition-colors duration-200 ${
-                activeLogo === 'iups' ? 'text-[#0284C7]' : 'text-slate-400'
+              <span className={`text-[10px] font-black uppercase tracking-wider mt-2.5 transition-colors duration-200 ${
+                activeLogo === 'iups' ? 'text-[#0284C7]' : 'text-slate-300'
               }`}>
                 Nivel Superior
               </span>

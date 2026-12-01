@@ -144,12 +144,12 @@ export default function CoordinatorDashboard({ onSelectClassroom }) {
         {/* Content container */}
         <div className="relative z-10 w-full p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="max-w-xl">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-36 sm:w-40 h-14 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg border border-white/90">
+            <div className="flex items-center gap-4 mb-3">
+              <div className="w-40 sm:w-44 h-16 flex items-center justify-center flex-shrink-0">
                 <img 
-                  src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                  src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                   alt="Logo Oficial" 
-                  className="w-full h-full object-contain filter drop-shadow" 
+                  className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]" 
                 />
               </div>
               <div>

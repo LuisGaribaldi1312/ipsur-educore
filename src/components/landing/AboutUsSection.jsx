@@ -295,7 +295,7 @@ export default function AboutUsSection() {
                   </div>
 
                   <div className="mt-8 pt-4 border-t border-white/20 flex items-center justify-between text-xs text-sky-100">
-                    <span className="font-semibold">Educación Superior & Posgrados</span>
+                    <span className="font-semibold">Educación Superior · 4 Carreras</span>
                     <button
                       type="button"
                       onClick={() => goToPortalApp('universidad')}

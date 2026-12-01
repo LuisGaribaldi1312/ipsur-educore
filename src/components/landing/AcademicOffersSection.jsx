@@ -76,7 +76,7 @@ export default function AcademicOffersSection() {
           </h2>
 
           <p className="mt-3 text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto">
-            Descubre los 4 bachilleratos de <strong className="text-ipsur-pink-600">Prepa IPSUR</strong> y las 19 carreras y posgrados de <strong className="text-sky-600">IUPS Universidad</strong> diseñados para impulsar tu éxito laboral:
+            Descubre los 3 bachilleratos en línea con asesorías presenciales de <strong className="text-ipsur-pink-600">Prepa IPSUR</strong> y las 4 carreras universitarias de <strong className="text-sky-600">IUPS Universidad</strong> diseñadas para impulsar tu éxito laboral:
           </p>
 
           {/* Level Segmented Pill Selector */}
@@ -91,7 +91,7 @@ export default function AcademicOffersSection() {
               }`}
             >
               <BookOpen className="w-4 h-4" />
-              <span>Prepa IPSUR (4 Bachilleratos)</span>
+              <span>Prepa IPSUR (3 Bachilleratos)</span>
             </button>
 
             <button
@@ -104,7 +104,7 @@ export default function AcademicOffersSection() {
               }`}
             >
               <GraduationCap className="w-4 h-4" />
-              <span>IUPS Universidad (19 Programas)</span>
+              <span>IUPS Universidad (4 Carreras)</span>
             </button>
           </div>
         </div>

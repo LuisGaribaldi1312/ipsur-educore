@@ -25,18 +25,18 @@ export default function LandingFooter() {
           
           {/* Col 1: Brand & Identity (Spans 4) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-              <div className="flex items-center gap-2 bg-white p-2 rounded-2xl shadow-md border border-white/20">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+              <div className="flex items-center gap-3 py-1">
                 <img 
-                  src="/logo-ipsur.jpg" 
+                  src="/logo-ipsur-outline.png" 
                   alt="IPSUR Prepa" 
-                  className="h-9 w-auto object-contain"
+                  className="h-11 w-auto object-contain filter drop-shadow-md"
                 />
-                <div className="h-7 w-[1.5px] bg-slate-300" />
+                <div className="h-8 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-500 to-[#0284C7]" />
                 <img 
-                  src="/logo-iups.jpg" 
+                  src="/logo-iups-outline.png" 
                   alt="IUPS Universidad" 
-                  className="h-9 w-auto object-contain"
+                  className="h-10 w-auto object-contain filter drop-shadow-md"
                 />
               </div>
               <div>

@@ -167,11 +167,11 @@ export default function ClassroomDetail({ classroomId, onBack }) {
       <div className="rounded-3xl overflow-hidden shadow-xl border border-white/10 bg-gradient-to-r from-[#090C1B] via-[#131742] to-[#69003B] text-white p-6 sm:p-8 md:p-9 relative">
         <div className="relative z-10 max-w-3xl">
           <div className="flex items-center gap-3.5 mb-3.5">
-            <div className="w-28 sm:w-32 h-12 sm:h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center border border-white/40 shadow-2xl flex-shrink-0">
+            <div className="w-36 sm:w-40 h-14 sm:h-16 flex items-center justify-center flex-shrink-0">
               <img 
-                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                 alt="Logo Oficial" 
-                className="w-full h-full object-contain filter drop-shadow-[0_2px_10px_rgba(255,255,255,0.25)]" 
+                className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]" 
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -224,11 +224,11 @@ export default function ClassroomDetail({ classroomId, onBack }) {
         </div>
 
         {/* Decorative Watermark Emblem */}
-        <div className="absolute right-2 bottom-0 opacity-20 pointer-events-none hidden md:block">
+        <div className="absolute right-2 bottom-0 opacity-15 pointer-events-none hidden md:block">
           <img 
-            src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+            src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
             alt="Watermark" 
-            className="w-72 h-auto object-contain filter brightness-150 drop-shadow-2xl" 
+            className="w-72 h-auto object-contain filter drop-shadow-2xl" 
           />
         </div>
       </div>

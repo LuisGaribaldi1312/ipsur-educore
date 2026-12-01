@@ -95,14 +95,14 @@ export default function HeroSection() {
                     </div>
 
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-pink-200 flex items-center justify-center flex-shrink-0 shadow-xs">
-                        <img src="/logo-ipsur.jpg" alt="IPSUR Prepa" className="w-full h-full object-contain" />
+                      <div className="h-11 w-28 flex items-center justify-center flex-shrink-0">
+                        <img src="/logo-ipsur.png" alt="IPSUR Prepa" className="w-full h-full object-contain group-hover:scale-105 transition-transform" />
                       </div>
                       <div>
                         <h3 className="font-display font-black text-base text-slate-900 group-hover:text-ipsur-pink-600 transition-colors">
                           Prepa en Línea IPSUR
                         </h3>
-                        <span className="text-[11px] text-slate-500 font-medium">3 Bachilleratos Técnicos</span>
+                        <span className="text-[11px] text-slate-500 font-medium">3 Bachilleratos · En Línea + Asesorías</span>
                       </div>
                     </div>
 
@@ -134,14 +134,14 @@ export default function HeroSection() {
                     </div>
 
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-sky-200 flex items-center justify-center flex-shrink-0 shadow-xs">
-                        <img src="/logo-iups.jpg" alt="IUPS Universidad" className="w-full h-full object-contain" />
+                      <div className="h-11 w-28 flex items-center justify-center flex-shrink-0">
+                        <img src="/logo-iups.png" alt="IUPS Universidad" className="w-full h-full object-contain group-hover:scale-105 transition-transform" />
                       </div>
                       <div>
                         <h3 className="font-display font-black text-base text-slate-900 group-hover:text-sky-600 transition-colors">
                           Universidad IUPS
                         </h3>
-                        <span className="text-[11px] text-slate-500 font-medium">Pedagogía & 3 Ingenierías</span>
+                        <span className="text-[11px] text-slate-500 font-medium">4 Carreras · Pedagogía e Ingenierías</span>
                       </div>
                     </div>
 

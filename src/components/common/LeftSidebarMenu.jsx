@@ -376,12 +376,12 @@ export default function LeftSidebarMenu() {
             }`}>
               {isExpanded ? (
                 <div className="flex flex-col items-center">
-                  {/* Clean White Container for Official Logo */}
-                  <div className="w-44 h-16 rounded-2xl bg-white p-2 flex items-center justify-center shadow-xl mb-2.5 border-2 border-white/90">
+                  {/* Transparent White-Outlined Official Logo */}
+                  <div className="w-48 h-18 flex items-center justify-center mb-2 transition-transform hover:scale-105">
                     <img 
-                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                       alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo Oficial' : 'IPSUR Logo Oficial'} 
-                      className="w-full h-full object-contain filter drop-shadow" 
+                      className="w-full h-full object-contain filter drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]" 
                     />
                   </div>
                   {selectedPortalLevel === 'universidad' ? (
@@ -413,13 +413,13 @@ export default function LeftSidebarMenu() {
               ) : (
                 <div
                   onClick={toggleSidebar}
-                  className="w-12 h-9 rounded-xl bg-white p-1 text-white flex items-center justify-center cursor-pointer shadow-md hover:scale-105 transition"
+                  className="w-12 h-10 flex items-center justify-center cursor-pointer hover:scale-110 transition"
                   title={`${selectedPortalLevel === 'universidad' ? 'IUPS Universidad' : 'IPSUR Prepa'} (Clic para expandir)`}
                 >
                   <img 
-                    src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                    src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                     alt="Logo Oficial" 
-                    className="w-full h-full object-contain" 
+                    className="w-full h-full object-contain filter drop-shadow" 
                   />
                 </div>
               )}
@@ -541,11 +541,11 @@ export default function LeftSidebarMenu() {
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-24 h-10 rounded-xl bg-white p-1 flex items-center justify-center">
+                  <div className="w-28 h-11 flex items-center justify-center">
                     <img 
-                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                       alt="Logo Oficial" 
-                      className="w-full h-full object-contain" 
+                      className="w-full h-full object-contain filter drop-shadow" 
                     />
                   </div>
                   <div>

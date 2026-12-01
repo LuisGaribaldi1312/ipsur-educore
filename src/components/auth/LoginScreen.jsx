@@ -188,12 +188,12 @@ export default function LoginScreen() {
         <div className="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-3">
           
           {/* Logo & School Name */}
-          <div className="flex items-center gap-3">
-            <div className="h-10 sm:h-11 w-28 sm:w-32 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md border border-white/30">
+          <div className="flex items-center gap-3.5">
+            <div className="h-11 sm:h-12 w-auto flex items-center justify-center">
               <img 
-                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                 alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
-                className="w-full h-full object-contain"
+                className="h-full w-auto object-contain filter drop-shadow-md"
               />
             </div>
             <div>
@@ -386,18 +386,15 @@ export default function LoginScreen() {
               {/* Card Header with Emblem */}
               <div className="relative text-center mb-6">
                 
-                {/* Floating Institutional Logo */}
-                <div className="inline-block relative mb-2">
-                  <div className="w-44 sm:w-48 h-16 sm:h-18 mx-auto rounded-2xl bg-white p-2.5 flex items-center justify-center shadow-[0_15px_35px_rgba(230,0,126,0.25)] border-2 border-white/90 transform transition-transform duration-300 hover:scale-105">
+                {/* Floating Institutional Logo (Transparent with white contour) */}
+                <div className="inline-block relative mb-3">
+                  <div className="w-52 sm:w-60 h-20 sm:h-22 mx-auto flex items-center justify-center transform transition-transform duration-300 hover:scale-105">
                     <img 
-                      src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                       alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
-                      className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(46,48,146,0.25)]"
+                      className="w-full h-full object-contain filter drop-shadow-[0_6px_18px_rgba(230,0,126,0.35)]"
                     />
                   </div>
-                  <span className="absolute -bottom-1 -right-1 p-1 bg-gradient-to-r from-ipsur-pink-500 to-rose-600 rounded-full text-white shadow-md">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </span>
                 </div>
 
                 {/* Selected Portal Level Badge */}

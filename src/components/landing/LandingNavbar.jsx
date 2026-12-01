@@ -121,24 +121,24 @@ export default function LandingNavbar() {
       {/* Main Navigation Bar */}
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-3 sm:py-3.5 flex items-center justify-between gap-4">
         
-        {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) */}
+        {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) - Transparent PNG */}
         <a 
           href="#inicio" 
           onClick={(e) => handleLinkClick(e, '#inicio')}
           className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer flex-shrink-0"
           title="IPSUR e IUPS - Plataforma Oficial"
         >
-          <div className="flex items-center gap-2 sm:gap-3 bg-white px-2.5 sm:px-3 py-1.5 rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-sm hover:border-slate-300 transition-all">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 py-1 transition-all">
             <img 
               src="/logo-ipsur.png" 
               alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
-              className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
-            <div className="h-6 sm:h-7 w-[1.5px] bg-slate-300 flex-shrink-0" />
+            <div className="h-7 sm:h-8 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7] flex-shrink-0 opacity-75" />
             <img 
               src="/logo-iups.png" 
               alt="IUPS Instituto Universitario Peninsular del Sur" 
-              className="h-8 sm:h-9 md:h-9.5 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
           </div>
           <div className="hidden 2xl:flex flex-col">
@@ -219,10 +219,10 @@ export default function LandingNavbar() {
                     }}
                     className="w-full p-2.5 rounded-xl bg-slate-50 hover:bg-pink-50/70 border border-slate-200 hover:border-pink-300 text-left transition flex items-center justify-between group cursor-pointer"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-pink-200 flex items-center justify-center flex-shrink-0 shadow-xs">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-24 flex items-center justify-center flex-shrink-0">
                         <img 
-                          src="/logo-ipsur.jpg" 
+                          src="/logo-ipsur.png" 
                           alt="IPSUR Logo" 
                           className="h-full w-full object-contain group-hover:scale-105 transition-transform" 
                         />
@@ -248,10 +248,10 @@ export default function LandingNavbar() {
                     }}
                     className="w-full p-2.5 rounded-xl bg-slate-50 hover:bg-sky-50/70 border border-slate-200 hover:border-sky-300 text-left transition flex items-center justify-between group cursor-pointer"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <div className="h-10 w-24 rounded-lg bg-white p-1 border border-sky-200 flex items-center justify-center flex-shrink-0 shadow-xs">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-24 flex items-center justify-center flex-shrink-0">
                         <img 
-                          src="/logo-iups.jpg" 
+                          src="/logo-iups.png" 
                           alt="IUPS Logo" 
                           className="h-full w-full object-contain group-hover:scale-105 transition-transform" 
                         />
@@ -294,10 +294,10 @@ export default function LandingNavbar() {
         <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl space-y-4 animate-fadeIn">
           
           {/* Official Logos Header in Mobile Drawer */}
-          <div className="flex items-center justify-center gap-3 p-2.5 bg-slate-50 rounded-2xl border border-slate-200">
-            <img src="/logo-ipsur.jpg" alt="IPSUR" className="h-9 w-auto object-contain" />
-            <div className="h-7 w-[1.5px] bg-slate-300" />
-            <img src="/logo-iups.jpg" alt="IUPS" className="h-9 w-auto object-contain" />
+          <div className="flex items-center justify-center gap-4 py-2">
+            <img src="/logo-ipsur.png" alt="IPSUR" className="h-10 w-auto object-contain" />
+            <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7]" />
+            <img src="/logo-iups.png" alt="IUPS" className="h-9 w-auto object-contain" />
           </div>
 
           {/* Two Direct Portal Login Cards on Mobile */}

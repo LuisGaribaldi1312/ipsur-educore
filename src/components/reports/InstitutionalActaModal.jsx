@@ -39,7 +39,7 @@ export default function InstitutionalActaModal({ isOpen, onClose, classroom }) {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b-2 border-ipsur-navy-800 pb-4">
             <div className="flex items-center gap-4">
               <img 
-                src={selectedPortalLevel === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                src={selectedPortalLevel === 'universidad' ? '/logo-iups.png' : '/logo-ipsur.png'} 
                 alt="Logo Oficial" 
                 className="h-16 w-auto object-contain filter drop-shadow-sm"
               />

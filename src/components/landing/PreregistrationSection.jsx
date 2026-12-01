@@ -96,7 +96,7 @@ export default function PreregistrationSection() {
     { id: 'acta_nacimiento', label: 'Acta de Nacimiento (Opcional)', desc: 'Copia digital o fotografía legible' },
     { id: 'curp_alumno', label: 'CURP Actualizada (Opcional)', desc: 'Formato oficial de RENAPO' },
     { id: 'ine_alumno', label: 'INE del Aspirante (Opcional)', desc: 'Identificación oficial vigente' },
-    { id: 'certificado_previo', label: 'Certificado / Título Previo (Opcional)', desc: 'Certificado de bachillerato o título previo para posgrado' }
+    { id: 'certificado_previo', label: 'Certificado de Bachillerato (Opcional)', desc: 'Certificado de estudios de preparatoria o constancia oficial' }
   ];
 
   // Client-Side Image/Document Compression Engine
@@ -494,7 +494,7 @@ export default function PreregistrationSection() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
                   <div>
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      {level === 'prepa' ? 'Bachillerato Seleccionado *' : 'Carrera Universitaria o Maestría *'}
+                      {level === 'prepa' ? 'Bachillerato Seleccionado *' : 'Licenciatura / Ingeniería Universitaria *'}
                     </label>
                     <select
                       value={formData.program}
@@ -893,9 +893,9 @@ export default function PreregistrationSection() {
               )}
 
               {/* Institutional Watermark background */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-[0.035] pointer-events-none">
+              <div className="absolute inset-0 flex items-center justify-center opacity-[0.045] pointer-events-none">
                 <img 
-                  src={completedVoucher.level === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                  src={completedVoucher.level === 'universidad' ? '/logo-iups.png' : '/logo-ipsur.png'} 
                   alt="Watermark" 
                   className="w-96 h-96 object-contain" 
                 />
@@ -904,9 +904,9 @@ export default function PreregistrationSection() {
               {/* Ficha Header */}
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 border-b-2 border-slate-200">
                 <div className="flex items-center gap-4 text-left">
-                  <div className="w-36 h-14 rounded-2xl bg-white p-1 border border-slate-200 shadow-sm flex items-center justify-center flex-shrink-0">
+                  <div className="w-40 h-16 flex items-center justify-center flex-shrink-0">
                     <img 
-                      src={completedVoucher.level === 'universidad' ? '/logo-iups.jpg' : '/logo-ipsur.jpg'} 
+                      src={completedVoucher.level === 'universidad' ? '/logo-iups.png' : '/logo-ipsur.png'} 
                       alt="Logo Oficial" 
                       className="w-full h-full object-contain" 
                     />

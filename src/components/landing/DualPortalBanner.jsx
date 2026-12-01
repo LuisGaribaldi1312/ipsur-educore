@@ -56,8 +56,8 @@ export default function DualPortalBanner() {
 
               {/* Logo & Title */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
-                <div className="h-16 w-40 rounded-2xl bg-white p-2 border-2 border-pink-200 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
-                  <img src="/logo-ipsur.jpg" alt="IPSUR Prepa" className="w-full h-full object-contain" />
+                <div className="h-16 w-40 flex items-center justify-center group-hover:scale-105 transition-transform flex-shrink-0">
+                  <img src="/logo-ipsur.png" alt="IPSUR Prepa" className="w-full h-full object-contain filter drop-shadow-sm" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-ipsur-pink-600 uppercase tracking-widest block">
@@ -112,8 +112,8 @@ export default function DualPortalBanner() {
 
               {/* Logo & Title */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
-                <div className="h-16 w-40 rounded-2xl bg-white p-2 border-2 border-sky-200 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform flex-shrink-0">
-                  <img src="/logo-iups.jpg" alt="IUPS Universidad" className="w-full h-full object-contain" />
+                <div className="h-16 w-40 flex items-center justify-center group-hover:scale-105 transition-transform flex-shrink-0">
+                  <img src="/logo-iups.png" alt="IUPS Universidad" className="w-full h-full object-contain filter drop-shadow-sm" />
                 </div>
                 <div>
                   <span className="text-[11px] font-bold text-sky-600 uppercase tracking-widest block">
