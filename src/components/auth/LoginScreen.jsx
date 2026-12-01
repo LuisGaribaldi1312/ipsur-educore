@@ -45,7 +45,8 @@ export default function LoginScreen() {
     isPwaInstalled,
     goToLanding,
     goToPortalSelector,
-    selectedPortalLevel
+    selectedPortalLevel,
+    openLegalModal
   } = useApp();
 
   // Active portal pool contains ONLY users registered in the active portal (or dual-access directivos)
@@ -591,6 +592,38 @@ export default function LoginScreen() {
                     </>
                   )}
                 </button>
+
+                {/* Legal Compliance Notice & Links */}
+                <div className="pt-2 text-center space-y-1.5">
+                  <p className="text-[10px] text-slate-400 leading-snug">
+                    Al iniciar sesión por primera vez, se requerirá la firma electrónica de aceptación vinculada a tu cuenta:
+                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-2 text-[10px] text-slate-300 font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('privacy')}
+                      className="hover:text-pink-300 underline underline-offset-2 transition cursor-pointer"
+                    >
+                      Aviso de Privacidad
+                    </button>
+                    <span className="text-slate-600">·</span>
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('use')}
+                      className="hover:text-pink-300 underline underline-offset-2 transition cursor-pointer"
+                    >
+                      Términos de Uso
+                    </button>
+                    <span className="text-slate-600">·</span>
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('service')}
+                      className="hover:text-pink-300 underline underline-offset-2 transition cursor-pointer"
+                    >
+                      Términos de Servicio
+                    </button>
+                  </div>
+                </div>
 
                 {/* Direct quick credentials loader for Super Admin (Owner) */}
                 <div className="pt-3 border-t border-white/10 text-center flex flex-col items-center gap-2">

@@ -33,7 +33,7 @@ import { PREPA_DATA, IUPS_DATA, INSTITUTIONAL_CAMPUS } from '../../data/institut
 import { useApp } from '../../context/AppContext';
 
 export default function PreregistrationSection() {
-  const { showToast, addPreregistration } = useApp();
+  const { showToast, addPreregistration, openLegalModal } = useApp();
 
   // Selected level: 'prepa' | 'universidad'
   const [level, setLevel] = useState('prepa');
@@ -796,6 +796,33 @@ export default function PreregistrationSection() {
                   <h4 className="text-base sm:text-lg font-bold text-white">¿Listo para generar tu Ficha Oficial?</h4>
                   <p className="text-xs text-slate-400">
                     Tu ficha se generará de inmediato con Folio y Código QR listo para captura o impresión, aun si no subiste documentos.
+                  </p>
+                  <p className="text-[11px] text-slate-400 pt-1">
+                    Al enviar tu solicitud, aceptas el{' '}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('privacy')}
+                      className="text-pink-300 hover:text-pink-200 underline cursor-pointer font-semibold"
+                    >
+                      Aviso de Privacidad
+                    </button>
+                    ,{' '}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('use')}
+                      className="text-pink-300 hover:text-pink-200 underline cursor-pointer font-semibold"
+                    >
+                      Términos de Uso
+                    </button>{' '}
+                    y{' '}
+                    <button
+                      type="button"
+                      onClick={() => openLegalModal('service')}
+                      className="text-pink-300 hover:text-pink-200 underline cursor-pointer font-semibold"
+                    >
+                      Términos de Servicio
+                    </button>
+                    .
                   </p>
                 </div>
 

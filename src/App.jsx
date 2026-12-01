@@ -14,6 +14,8 @@ import DoubleBackExitToast from './components/common/DoubleBackExitToast';
 import ErrorBoundary from './components/common/ErrorBoundary';
 import LandingPage from './components/landing/LandingPage';
 import PortalSelectorScreen from './components/landing/PortalSelectorScreen';
+import LegalDocumentsModal from './components/legal/LegalDocumentsModal';
+import LegalConsentGate from './components/legal/LegalConsentGate';
 import { INSTITUTIONAL_INFO } from './data/initialData';
 
 function MainLayout() {
@@ -21,7 +23,8 @@ function MainLayout() {
     currentUser, 
     activeClassroomId, 
     setActiveClassroomId,
-    institutionalInfo 
+    institutionalInfo,
+    openLegalModal 
   } = useApp();
 
   return (
@@ -67,13 +70,39 @@ function MainLayout() {
             <span className="text-slate-400">{institutionalInfo.schoolName}</span>
           </div>
 
-          <div className="text-slate-400 hidden sm:block">
-            Desarrollado con tecnología de vanguardia
+          <div className="flex flex-wrap items-center justify-center gap-3 text-slate-400">
+            <button
+              type="button"
+              onClick={() => openLegalModal('privacy')}
+              className="hover:text-white underline-offset-4 hover:underline transition cursor-pointer"
+            >
+              Aviso de Privacidad
+            </button>
+            <span className="text-slate-600">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalModal('use')}
+              className="hover:text-white underline-offset-4 hover:underline transition cursor-pointer"
+            >
+              Términos de Uso
+            </button>
+            <span className="text-slate-600">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalModal('service')}
+              className="hover:text-white underline-offset-4 hover:underline transition cursor-pointer"
+            >
+              Términos de Servicio
+            </button>
           </div>
 
-          <div className="flex items-center gap-1.5 text-slate-400 font-semibold">
-            <span>🔒</span>
-            <span>Conexión segura</span>
+          <div className="flex items-center gap-2 text-slate-400 font-semibold">
+            {currentUser?.legalAcceptance?.folio && (
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded-md">
+                ✓ Folio Legal: {currentUser.legalAcceptance.folio}
+              </span>
+            )}
+            <span>🔒 Conexión segura</span>
           </div>
         </div>
       </footer>
@@ -95,7 +124,8 @@ function AppContent() {
     currentView,
     setCurrentView,
     goToLanding,
-    goToPortalSelector
+    goToPortalSelector,
+    hasAcceptedCurrentLegal
   } = useApp();
 
   // 1. Initial Application Boot Splash Screen (shows every time app is opened from mobile icon)
@@ -187,10 +217,19 @@ function AppContent() {
       {/* 2. View: Selector de Portal Institucional (Prepa en Línea IPSUR vs Universidad en Línea) */}
       {currentView === 'portal-select' && <PortalSelectorScreen />}
 
-      {/* 3. View: Campus Virtual EDUCORE (Login o Plataforma Autenticada) */}
+      {/* 3. View: Campus Virtual EDUCORE (Login -> Primera Aceptación Legal -> Plataforma Autenticada) */}
       {currentView === 'portal-app' && (
-        !currentUserId || !currentUser ? <LoginScreen /> : <MainLayout />
+        !currentUserId || !currentUser ? (
+          <LoginScreen />
+        ) : !hasAcceptedCurrentLegal(currentUser) ? (
+          <LegalConsentGate />
+        ) : (
+          <MainLayout />
+        )
       )}
+
+      {/* Global Official Legal Documents Modal (Aviso de Privacidad, Términos de Uso, Términos de Servicio) */}
+      <LegalDocumentsModal />
 
       {/* Mobile Double-Back Exit Warning Toast */}
       <DoubleBackExitToast visible={doubleBackToast} />

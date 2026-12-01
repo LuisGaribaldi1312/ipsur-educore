@@ -41,7 +41,8 @@ export default function UserManagerModal({ isOpen, onClose }) {
     toggleUserStatus, 
     isSuperAdmin,
     showToast,
-    selectedPortalLevel
+    selectedPortalLevel,
+    legalAcceptances
   } = useApp();
 
   const [activeAreaTab, setActiveAreaTab] = useState('all'); // 'all' | 'director' | 'coordinator' | 'teacher' | 'student'
@@ -738,6 +739,24 @@ export default function UserManagerModal({ isOpen, onClose }) {
                               <ShieldCheck className="w-3 h-3 text-emerald-600" />
                               <span>{enabledPermCount} permisos activos</span>
                             </div>
+                            {(() => {
+                              const legalRec = u.legalAcceptance || legalAcceptances?.[u.id];
+                              if (legalRec?.accepted) {
+                                return (
+                                  <div
+                                    className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded-md mt-0.5"
+                                    title={`Aceptado el ${new Date(legalRec.acceptedAt).toLocaleString('es-MX')} · Versión ${legalRec.version}`}
+                                  >
+                                    <span>✓ Legal Firmado · {legalRec.folio}</span>
+                                  </div>
+                                );
+                              }
+                              return (
+                                <div className="inline-flex items-center gap-1 text-[9px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded-md mt-0.5">
+                                  <span>⏳ Pendiente firma legal (1er ingreso)</span>
+                                </div>
+                              );
+                            })()}
                           </div>
                         </td>
 

@@ -13,6 +13,7 @@ import {
   ACADEMIC_STATS
 } from '../data/initialData';
 import { INITIAL_PREREGISTRATIONS } from '../data/initialPreregistrations';
+import { LEGAL_VERSION } from '../data/legalDocumentsData';
 import { validateCriteria } from '../utils/calculations';
 import { getDeadlineStatus } from '../utils/dateFormatter';
 import { 
@@ -42,6 +43,7 @@ const AppContext = createContext();
 const STORAGE_KEY_CLASSROOMS = 'ipsur_educore_classrooms_v3';
 const STORAGE_KEY_USERS = 'ipsur_educore_users_v3';
 const STORAGE_KEY_USER = 'ipsur_educore_current_user_v3';
+const STORAGE_KEY_LEGAL_ACCEPTANCES = 'ipsur_educore_legal_acceptances_v1';
 
 export function AppProvider({ children }) {
   // Purge legacy demo keys and previous sample data
@@ -161,6 +163,45 @@ export function AppProvider({ children }) {
   const [p2pModalOpen, setP2PModalOpen] = useState(false);
   const [p2pPeersCount, setP2PPeersCount] = useState(0);
   const [p2pSelfId, setP2PSelfId] = useState('');
+
+  // Legal Documents Viewer Modal & First-Time User Acceptance Registry
+  const [legalModalState, setLegalModalState] = useState({
+    isOpen: false,
+    activeTab: 'privacy' // 'privacy' | 'use' | 'service'
+  });
+
+  const [legalAcceptances, setLegalAcceptances] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_LEGAL_ACCEPTANCES);
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_LEGAL_ACCEPTANCES, JSON.stringify(legalAcceptances));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [legalAcceptances]);
+
+  const openLegalModal = (tab = 'privacy') => {
+    setLegalModalState({ isOpen: true, activeTab: tab });
+  };
+
+  const closeLegalModal = () => {
+    setLegalModalState(prev => ({ ...prev, isOpen: false }));
+  };
+
+  const hasAcceptedCurrentLegal = (userObj) => {
+    if (!userObj) return false;
+    const direct = userObj.legalAcceptance;
+    const stored = legalAcceptances[userObj.id];
+    const record = direct?.accepted ? direct : stored;
+    return Boolean(record && record.accepted === true && record.version === LEGAL_VERSION);
+  };
 
   // Progressive Web App (PWA) Install Management for Android, iOS & Desktop
   const [deferredPrompt, setDeferredPrompt] = useState(null);
@@ -688,7 +729,14 @@ export function AppProvider({ children }) {
     const unsubscribe = subscribeToCloudData((cloudData) => {
       if (!cloudData) return;
       if (Array.isArray(cloudData.users) && cloudData.users.length > 0) {
-        setUsers(cloudData.users);
+        let localLegalMap = {};
+        try {
+          localLegalMap = JSON.parse(localStorage.getItem(STORAGE_KEY_LEGAL_ACCEPTANCES) || '{}');
+        } catch {}
+        setUsers(cloudData.users.map(cu => ({
+          ...cu,
+          legalAcceptance: cu.legalAcceptance || localLegalMap[cu.id] || null
+        })));
       }
       if (Array.isArray(cloudData.classrooms) && cloudData.classrooms.length > 0) {
         setClassrooms(cloudData.classrooms);
@@ -745,8 +793,14 @@ export function AppProvider({ children }) {
     }, 3000);
   };
 
-  // Current User Object (null if no active session)
-  const currentUser = currentUserId ? (users.find(u => u.id === currentUserId) || null) : null;
+  // Current User Object (null if no active session), merged with guaranteed persistent legal acceptance
+  const rawCurrentUser = currentUserId ? (users.find(u => u.id === currentUserId) || null) : null;
+  const currentUser = rawCurrentUser
+    ? {
+        ...rawCurrentUser,
+        legalAcceptance: rawCurrentUser.legalAcceptance || legalAcceptances[rawCurrentUser.id] || null
+      }
+    : null;
   const isSuperAdmin = Boolean(currentUser?.role === 'superadmin' || currentUser?.isSuperAdmin);
 
   // Administrative users (Rector, Director, Coordinador Escolar, Super Admin) have access to both portals
@@ -926,6 +980,63 @@ export function AppProvider({ children }) {
       window.history.pushState(null, '', window.location.pathname);
     }
     showToast('Sesión Concluida', 'Has salido del sistema de forma segura.', 'info');
+  };
+
+  // Record Binding First-Time Legal Consent Permanently Bound to Authenticated User
+  const acceptLegalDocuments = () => {
+    if (!currentUser) return null;
+
+    const portalTag = selectedPortalLevel === 'universidad' ? 'IUPS' : 'IPS';
+    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
+    const folio = `LEG-${portalTag}-${Date.now().toString(36).toUpperCase().slice(-5)}-${randomSuffix}`;
+
+    const acceptanceRecord = {
+      accepted: true,
+      version: LEGAL_VERSION,
+      acceptedAt: new Date().toISOString(),
+      folio,
+      userId: currentUser.id,
+      userName: currentUser.name,
+      userEmail: currentUser.email,
+      userMatricula: currentUser.matricula || '',
+      userRole: currentUser.role,
+      portalLevel: selectedPortalLevel,
+      documents: ['privacy', 'use', 'service'],
+      userAgent: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 180) : 'Web'
+    };
+
+    const updatedUser = {
+      ...currentUser,
+      legalAcceptance: acceptanceRecord
+    };
+
+    // 1. Persist in dedicated legal acceptance audit map
+    setLegalAcceptances(prev => ({
+      ...prev,
+      [currentUser.id]: acceptanceRecord
+    }));
+
+    // 2. Bind permanently onto user record and sync to cloud/P2P
+    setUsers(prev => prev.map(u => (u.id === currentUser.id ? updatedUser : u)));
+    broadcastMutation('USER_UPDATED', updatedUser);
+    syncUserToCloud(updatedUser);
+
+    // 3. Log in institutional activity audit trail
+    addActivity({
+      type: 'legal',
+      title: `Aceptación Legal Registrada (${currentUser.name})`,
+      subtitle: `Folio ${folio} · ${LEGAL_VERSION}`,
+      badge: 'Firma Electrónica',
+      color: 'emerald'
+    });
+
+    showToast(
+      'Marco Legal Aceptado',
+      `Constancia registrada con Folio ${folio}. Bienvenido(a) al Campus Virtual.`,
+      'success'
+    );
+
+    return acceptanceRecord;
   };
 
   // Switch User (Role Simulator / Fast Testing)
@@ -1692,7 +1803,14 @@ export function AppProvider({ children }) {
         setSelectedPortalLevel,
         goToLanding,
         goToPortalSelector,
-        goToPortalApp
+        goToPortalApp,
+        legalModalState,
+        setLegalModalState,
+        openLegalModal,
+        closeLegalModal,
+        legalAcceptances,
+        hasAcceptedCurrentLegal,
+        acceptLegalDocuments
       }}
     >
       {children}

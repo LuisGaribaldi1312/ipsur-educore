@@ -16,7 +16,7 @@ import {
 import { PREPA_DATA, IUPS_DATA, INSTITUTIONAL_CAMPUS } from '../../data/institutionalLandingData';
 
 export default function LandingFooter() {
-  const { goToPortalApp, institutionalInfo, installPwa } = useApp();
+  const { goToPortalApp, institutionalInfo, installPwa, openLegalModal } = useApp();
 
   return (
     <footer className="bg-[#070D1B] text-slate-400 text-xs border-t border-slate-800 select-none">
@@ -227,12 +227,32 @@ export default function LandingFooter() {
           <div>
             © 2026 {PREPA_DATA.institution} & {IUPS_DATA.institution}. Todos los derechos reservados.
           </div>
-          <div className="flex items-center gap-4 text-slate-400">
-            <span>Aviso de Privacidad</span>
-            <span>·</span>
-            <span>Términos de Servicio</span>
-            <span>·</span>
-            <span>Plataforma EDUCORE {institutionalInfo.version}</span>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-slate-300">
+            <button
+              type="button"
+              onClick={() => openLegalModal('privacy')}
+              className="hover:text-ipsur-pink-400 underline-offset-4 hover:underline transition font-medium cursor-pointer"
+            >
+              Aviso de Privacidad
+            </button>
+            <span className="text-slate-600">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalModal('use')}
+              className="hover:text-ipsur-pink-400 underline-offset-4 hover:underline transition font-medium cursor-pointer"
+            >
+              Términos y Condiciones de Uso
+            </button>
+            <span className="text-slate-600">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalModal('service')}
+              className="hover:text-ipsur-pink-400 underline-offset-4 hover:underline transition font-medium cursor-pointer"
+            >
+              Términos de Servicio
+            </button>
+            <span className="text-slate-600">·</span>
+            <span className="text-slate-400">Plataforma EDUCORE {institutionalInfo.version}</span>
           </div>
         </div>
       </div>
