@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "@trystero-p2p/mqtt": "^0.26.0",
     "@trystero-p2p/torrent": "^0.26.0",
     "clsx": "^2.1.1",

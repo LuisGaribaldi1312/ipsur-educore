@@ -792,15 +792,20 @@ export default function ClassroomDetail({ classroomId, onBack }) {
                         </span>
 
                         <a
-                          href={mat?.fileUrl || '#'}
-                          onClick={(e) => { 
-                            e.preventDefault(); 
-                            showToast('Material Didáctico', `Visualizando recurso: ${mat?.fileName || mat?.title || 'Documento'}`); 
+                          href={mat?.fileUrl || mat?.url || '#'}
+                          target={((mat?.fileUrl || mat?.url || '').startsWith('http')) ? '_blank' : undefined}
+                          rel="noreferrer"
+                          onClick={(e) => {
+                            const href = mat?.fileUrl || mat?.url || '';
+                            if (!href.startsWith('http')) {
+                              e.preventDefault();
+                              showToast('Material Didáctico', `Recurso sin enlace público adjunto: ${mat?.fileName || mat?.title || 'Documento'}`, 'info');
+                            }
                           }}
                           className="inline-flex items-center gap-1.5 font-bold text-ipsur-navy-700 hover:text-ipsur-navy-900 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl transition shadow-2xs cursor-pointer"
                         >
                           <ExternalLink className="w-3.5 h-3.5 text-ipsur-pink-500" />
-                          <span>Abrir Recurso</span>
+                          <span>Abrir / Descargar</span>
                         </a>
                       </div>
                     </div>

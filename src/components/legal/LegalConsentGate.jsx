@@ -56,13 +56,14 @@ export default function LegalConsentGate() {
     { id: 'service', label: '3. Términos de Servicio', icon: Scale, checked: checks.service }
   ];
 
-  const handleConfirmAcceptance = () => {
+  const handleConfirmAcceptance = async () => {
     if (!allChecked || isSubmitting) return;
     setIsSubmitting(true);
-    setTimeout(() => {
-      acceptLegalDocuments();
+    try {
+      await acceptLegalDocuments();
+    } finally {
       setIsSubmitting(false);
-    }, 350);
+    }
   };
 
   const handleToggleAll = () => {

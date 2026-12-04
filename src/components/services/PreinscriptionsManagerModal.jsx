@@ -44,6 +44,7 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
     updatePreregistration, 
     updatePreregistrationDocStatus, 
     enrollApplicantToUser,
+    lookupPreregistrationByFolio,
     selectedPortalLevel,
     showToast,
     selectedFolioForReview,
@@ -134,8 +135,8 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
   const completedDocsCount = (preregistrations || []).filter(p => p.status === 'Documentación Completa').length;
   const enrolledCount = (preregistrations || []).filter(p => p.status === 'Inscrito').length;
 
-  // Handle manual folio search with strict cross-portal guard
-  const handleFolioSearch = (folioToFind) => {
+  // Handle manual folio search with strict cross-portal guard (Supabase PostgreSQL)
+  const handleFolioSearch = async (folioToFind) => {
     setCrossPortalAlert(null);
     const clean = (folioToFind || manualFolioInput).trim().toUpperCase();
     if (!clean) {
@@ -143,7 +144,7 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
       return;
     }
 
-    // 1. Search in the active portal scope first
+    // 1. Search in active portal scope first
     const found = (preregistrations || []).find(p => p.folio.toUpperCase() === clean);
     if (found) {
       setSelectedApplicant(found);
@@ -155,22 +156,28 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
       return;
     }
 
-    // 2. Strict Cross-Portal Check: Does this folio belong to the other educational level?
-    const foundInOther = (allPreregistrations || []).find(p => p.folio.toUpperCase() === clean);
-    if (foundInOther) {
-      const otherLevelName = foundInOther.level === 'universidad' ? 'Universidad en Línea IUPS' : 'Prepa en Línea IPSUR';
-      const currentLevelName = selectedPortalLevel === 'universidad' ? 'Universidad en Línea IUPS' : 'Prepa en Línea IPSUR';
-      const targetPortal = foundInOther.level === 'universidad' ? 'Universidad' : 'Prepa';
-
-      const alertMsg = `El folio "${clean}" pertenece a ${otherLevelName} (${foundInOther.formData.program}). Por regla institucional, Prepa y Universidad no se pueden mezclar. Para revisarlo debes cambiar al Portal de ${targetPortal}.`;
-
-      setCrossPortalAlert(alertMsg);
-      showToast(
-        'Acceso Restringido por Nivel', 
-        `El folio pertenece a ${otherLevelName}. No se puede consultar desde ${currentLevelName}.`, 
-        'warning'
-      );
-      return;
+    // 2. Live PostgreSQL lookup (handles newly submitted records & cross-portal restriction guard)
+    if (lookupPreregistrationByFolio) {
+      const res = await lookupPreregistrationByFolio(clean);
+      if (res?.wrongPortal) {
+        setCrossPortalAlert(res.message);
+        showToast('Acceso Restringido por Nivel', res.message, 'warning');
+        return;
+      }
+      if (res?.success && res.record) {
+        const docs = Array.isArray(res.record.documents) ? res.record.documents : [];
+        const hydrated = {
+          ...res.record,
+          uploadedDocs: docs,
+          hasUploadedDocs: docs.length > 0
+        };
+        setSelectedApplicant(hydrated);
+        setAdminNotes(hydrated.notes || '');
+        setScannerOpen(false);
+        setManualFolioInput('');
+        showToast('Expediente Encontrado', `Mostrando datos de ${hydrated.formData?.studentName}`, 'success');
+        return;
+      }
     }
 
     showToast('Folio no encontrado', `No existe solicitud registrada con el folio ${clean}.`, 'error');
@@ -232,16 +239,17 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
     showToast('Notas Guardadas', 'Las observaciones del expediente fueron guardadas.', 'success');
   };
 
-  // Enroll applicant to student
-  const handleEnrollStudent = (folio) => {
+  // Enroll applicant to student (PostgreSQL)
+  const handleEnrollStudent = async (folio) => {
     const confirmed = window.confirm(
       `¿Deseas inscribir formalmente al aspirante ${selectedApplicant.formData.studentName}?\n\n` +
       `Se generará su matrícula oficial SEP, usuario y credenciales en el sistema EDUCORE.`
     );
     if (!confirmed) return;
 
-    const newStudent = enrollApplicantToUser(folio);
+    const newStudent = await enrollApplicantToUser(folio);
     if (newStudent) {
+      setSelectedApplicant(prev => (prev ? { ...prev, status: 'Inscrito', enrolledUserId: newStudent.id } : prev));
       showToast('Inscripción Formal Exitosa', `Matrícula: ${newStudent.matricula}`, 'success');
     }
   };
@@ -924,29 +932,57 @@ export default function PreinscriptionsManagerModal({ isOpen, onClose }) {
             </div>
 
             <div className="flex-1 overflow-auto p-4 flex items-center justify-center bg-black/60">
-              {inspectingDoc.dataUrl ? (
-                <img
-                  src={inspectingDoc.dataUrl}
-                  alt={inspectingDoc.label}
-                  className="max-h-[70vh] max-w-full object-contain rounded-xl shadow-lg border border-slate-800"
-                />
-              ) : (
-                <div className="p-8 text-center text-slate-400 space-y-2">
-                  <FileText className="w-12 h-12 mx-auto text-slate-600" />
-                  <p className="text-xs">Vista previa del archivo no disponible en memoria.</p>
-                </div>
-              )}
+              {(() => {
+                const src = inspectingDoc.publicUrl || inspectingDoc.dataUrl;
+                const isPdf = inspectingDoc.isPdf || inspectingDoc.name?.toLowerCase().endsWith('.pdf');
+                if (!src) {
+                  return (
+                    <div className="p-8 text-center text-slate-400 space-y-2">
+                      <FileText className="w-12 h-12 mx-auto text-slate-600" />
+                      <p className="text-xs">Vista previa del archivo no disponible.</p>
+                    </div>
+                  );
+                }
+                if (isPdf) {
+                  return (
+                    <iframe
+                      src={src}
+                      title={inspectingDoc.label}
+                      className="w-full h-[70vh] rounded-xl border border-slate-700 bg-white"
+                    />
+                  );
+                }
+                return (
+                  <img
+                    src={src}
+                    alt={inspectingDoc.label}
+                    className="max-h-[70vh] max-w-full object-contain rounded-xl shadow-lg border border-slate-800"
+                  />
+                );
+              })()}
             </div>
 
             <div className="p-3 bg-slate-950 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-              <span>Resolución de lectura digital optimizada para control escolar</span>
-              <button
-                type="button"
-                onClick={() => setInspectingDoc(null)}
-                className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
-              >
-                Cerrar Visor
-              </button>
+              <span>Almacenamiento seguro en la nube Supabase · Control Escolar</span>
+              <div className="flex items-center gap-2">
+                {(inspectingDoc.publicUrl || inspectingDoc.dataUrl) && (
+                  <a
+                    href={inspectingDoc.publicUrl || inspectingDoc.dataUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3.5 py-1.5 rounded-lg bg-ipsur-pink-600 hover:bg-ipsur-pink-500 text-white font-bold cursor-pointer"
+                  >
+                    Abrir / Descargar
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setInspectingDoc(null)}
+                  className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold cursor-pointer"
+                >
+                  Cerrar Visor
+                </button>
+              </div>
             </div>
 
           </div>

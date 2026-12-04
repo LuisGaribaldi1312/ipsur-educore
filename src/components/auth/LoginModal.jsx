@@ -35,20 +35,23 @@ export default function LoginModal({ isOpen, onClose }) {
   const directorUser = users.find(u => u.role === 'director');
   const superadminUser = users.find(u => u.isSuperAdmin || u.role === 'superadmin');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
     setIsLoading(true);
 
-    setTimeout(() => {
-      const res = login(identifier, password);
-      setIsLoading(false);
-      if (!res.success) {
-        setErrorMessage(res.message || 'Credenciales inválidas. Verifica tu usuario o contraseña.');
+    try {
+      const res = await login(identifier, password);
+      if (!res?.success) {
+        setErrorMessage(res?.message || 'Credenciales inválidas. Verifica tu usuario o contraseña.');
       } else {
         if (onClose) onClose();
       }
-    }, 200);
+    } catch {
+      setErrorMessage('Error de conexión con el servidor. Intenta nuevamente.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleQuickFill = (roleKey) => {

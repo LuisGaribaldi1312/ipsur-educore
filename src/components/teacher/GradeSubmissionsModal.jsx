@@ -168,14 +168,21 @@ export default function GradeSubmissionsModal({ isOpen, onClose, classroom, acti
                           </p>
                         )}
                       </div>
-                      <a
-                        href={currentSubmission.fileUrl}
-                        onClick={(e) => { e.preventDefault(); alert(`Descargando archivo simulado: ${currentSubmission.fileName}`); }}
-                        className="ml-3 flex items-center gap-1 px-3 py-1 text-xs font-semibold text-ipsur-navy-700 bg-white border border-slate-300 rounded hover:bg-slate-100 transition shadow-sm flex-shrink-0"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                        <span>Ver Archivo</span>
-                      </a>
+                      {currentSubmission.fileUrl && currentSubmission.fileUrl.startsWith('http') ? (
+                        <a
+                          href={currentSubmission.fileUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="ml-3 flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-ipsur-navy-700 hover:bg-ipsur-navy-800 rounded-lg transition shadow-sm flex-shrink-0"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          <span>Abrir / Descargar</span>
+                        </a>
+                      ) : (
+                        <span className="ml-3 text-[11px] font-semibold text-slate-400 flex-shrink-0">
+                          Sin archivo adjunto
+                        </span>
+                      )}
                     </div>
                   </div>
 

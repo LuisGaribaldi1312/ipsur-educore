@@ -70,69 +70,33 @@ export default function LoginScreen() {
   const directorUser = activePortalPool.find(u => u.role === 'director');
   const superadminUser = activePortalPool.find(u => u.isSuperAdmin || u.role === 'superadmin' || u.id === 'usr-superadmin') || USERS[0];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
 
-    if (!identifier.trim() || !password.trim()) {
-      setErrorMessage('Por favor ingresa usuario/matrícula y contraseña.');
-      return;
-    }
-
-    const cleanIdentifier = identifier.trim().toLowerCase();
+    const cleanIdentifier = identifier.trim();
     const cleanPassword = password.trim();
 
-    // STRICT LEVEL CHECK: Search ONLY in this active portal registry!
-    const foundUser = activePortalPool.find(u => {
-      const emailMatch = u.email?.toLowerCase() === cleanIdentifier;
-      const matriculaMatch = u.matricula?.toLowerCase() === cleanIdentifier;
-      const isSuperAdminUser = Boolean(u.isSuperAdmin || u.role === 'superadmin' || u.id === 'usr-superadmin');
-      const usernameMatch = isSuperAdminUser && 
-        (cleanIdentifier === 'superadmin' || cleanIdentifier === 'admin' || cleanIdentifier === 'superadministrador');
-
-      if (!emailMatch && !matriculaMatch && !usernameMatch) return false;
-
-      if (u.password === cleanPassword) return true;
-      if (isSuperAdminUser && (cleanPassword === 'ipsurSuperAdmin2026*' || cleanPassword === 'Ipsur2026*')) {
-        return true;
-      }
-      return false;
-    });
-
-    if (!foundUser) {
-      // Check if user is registered in the other level to give clear guidance
-      const otherPortalUser = globalPool.find(u => {
-        const emailMatch = u.email?.toLowerCase() === cleanIdentifier;
-        const matriculaMatch = u.matricula?.toLowerCase() === cleanIdentifier;
-        return emailMatch || matriculaMatch;
-      });
-
-      if (otherPortalUser) {
-        const otherLevel = otherPortalUser.level || 'prepa';
-        if (selectedPortalLevel === 'universidad' && otherLevel === 'prepa') {
-          setErrorMessage('Tu usuario no está registrado en Universidad en Línea porque perteneces a Prepa en Línea IPSUR. Por favor ingresa por el portal de Prepa.');
-          return;
-        } else if (selectedPortalLevel === 'prepa' && otherLevel === 'universidad') {
-          setErrorMessage('Tu usuario no está registrado en Prepa en Línea IPSUR porque perteneces a Universidad en Línea. Por favor ingresa por el portal de Universidad.');
-          return;
-        }
-      }
-
-      setErrorMessage(`Usuario no registrado en ${selectedPortalLevel === 'universidad' ? 'Universidad en Línea' : 'Prepa en Línea IPSUR'}. Verifica tu correo, matrícula o contraseña.`);
+    if (!cleanIdentifier || !cleanPassword) {
+      setErrorMessage('Por favor ingresa tu matrícula/correo y tu contraseña.');
       return;
     }
 
-    if (foundUser.status === 'inactive') {
-      setErrorMessage('Tu cuenta institucional se encuentra inactiva. Contacta a Dirección General.');
-      return;
+    setIsLoading(true);
+    try {
+      const res = await login(cleanIdentifier, cleanPassword);
+      if (!res?.success) {
+        setErrorMessage(res?.message || 'Credenciales inválidas. Verifica tu correo, matrícula o contraseña.');
+      }
+    } catch (err) {
+      setErrorMessage('Error de conexión con el servidor. Intenta de nuevo en unos segundos.');
+    } finally {
+      setIsLoading(false);
     }
-
-    // Trigger the 3-second animated login welcome transition
-    setWelcomeUser(foundUser);
   };
 
   const handleWelcomeComplete = () => {
-    login(identifier, password);
+    setWelcomeUser(null);
   };
 
   const handleQuickFill = (roleKey) => {

@@ -31,6 +31,7 @@ import {
 } from 'lucide-react';
 import { PREPA_DATA, IUPS_DATA, INSTITUTIONAL_CAMPUS } from '../../data/institutionalLandingData';
 import { useApp } from '../../context/AppContext';
+import { uploadPreregistrationFile, dataUrlToBlob } from '../../services/supabaseService';
 
 export default function PreregistrationSection() {
   const { showToast, addPreregistration, openLegalModal } = useApp();
@@ -66,6 +67,7 @@ export default function PreregistrationSection() {
   // key: docId -> { name, originalSize, compressedSize, dataUrl, isCompressing }
   const [documents, setDocuments] = useState({});
   const [isCompressingAny, setIsCompressingAny] = useState(false);
+  const [isSubmittingForm, setIsSubmittingForm] = useState(false);
 
   // Completed registration voucher state
   const [completedVoucher, setCompletedVoucher] = useState(null);
@@ -198,9 +200,10 @@ export default function PreregistrationSection() {
     return (bytes / 1024).toFixed(0) + ' KB';
   };
 
-  // Submission handler - Documentos 100% Opcionales
-  const handleSubmit = (e) => {
+  // Submission handler - Documentos 100% Opcionales (Sube archivos reales a Supabase Storage + PostgreSQL)
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmittingForm) return;
 
     if (!formData.studentName.trim() || !formData.studentPhone.trim()) {
       showToast('Datos Faltantes', 'Por favor ingresa al menos el nombre y teléfono del aspirante.', 'error');
@@ -212,63 +215,87 @@ export default function PreregistrationSection() {
       return;
     }
 
-    // Generate Unique Folio
-    const randomDigits = Math.floor(1000 + Math.random() * 9000);
-    const prefix = level === 'prepa' ? 'FOL-IPS' : 'FOL-IUPS';
-    const year = new Date().getFullYear();
-    const folio = `${prefix}-${year}-${randomDigits}`;
+    setIsSubmittingForm(true);
 
-    // Collect whatever docs were uploaded (if none, array is empty, which is completely valid!)
-    const uploadedDocs = Object.keys(documents)
-      .filter((k) => documents[k]?.dataUrl)
-      .map((k) => ({
-        docId: k,
-        label: docConfig.find((d) => d.id === k)?.label?.replace(' (Opcional)', '') || k,
-        name: documents[k].name,
-        originalSize: documents[k].originalSize,
-        compressedSize: documents[k].compressedSize,
-        uploadedAt: documents[k].uploadedAt
-      }));
-
-    const newVoucher = {
-      folio,
-      level,
-      levelTitle: level === 'prepa' ? 'Prepa en Línea IPSUR' : 'IUPS Universidad en Línea',
-      institution: level === 'prepa' ? PREPA_DATA.institution : IUPS_DATA.institution,
-      date: new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }),
-      time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
-      formData: { ...formData },
-      uploadedDocs,
-      hasUploadedDocs: uploadedDocs.length > 0
-    };
-
-    // Save to AppContext & localStorage for administrative auditing
-    if (addPreregistration) {
-      addPreregistration(newVoucher);
-    }
     try {
-      const existing = JSON.parse(localStorage.getItem('ipsur_preregistrations') || '[]');
-      existing.unshift(newVoucher);
-      localStorage.setItem('ipsur_preregistrations', JSON.stringify(existing));
-      localStorage.setItem('ipsur_last_voucher', JSON.stringify(newVoucher));
-    } catch (err) {
-      console.warn('Could not save to localStorage', err);
-    }
+      // Generate Unique Folio
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const prefix = level === 'prepa' ? 'FOL-IPS' : 'FOL-IUPS';
+      const year = new Date().getFullYear();
+      const folio = `${prefix}-${year}-${randomDigits}`;
 
-    // Set completed voucher state
-    setCompletedVoucher(newVoucher);
+      // Upload any attached compressed documents to Supabase Cloud Storage
+      const docKeys = Object.keys(documents).filter((k) => documents[k]?.dataUrl);
+      const uploadedDocs = [];
 
-    // Scroll smoothly to the generated voucher so the user sees it immediately!
-    setTimeout(() => {
-      if (voucherTopRef.current) {
-        voucherTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        const elem = document.getElementById('preinscripcion');
-        if (elem) elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      for (const k of docKeys) {
+        const d = documents[k];
+        let publicUrl = '';
+        let storagePath = '';
+        try {
+          const blob = dataUrlToBlob(d.dataUrl);
+          const cloudFile = await uploadPreregistrationFile(blob, folio, k, d.name || `${k}.jpg`);
+          if (cloudFile) {
+            publicUrl = cloudFile.publicUrl;
+            storagePath = cloudFile.storagePath;
+          }
+        } catch (uploadErr) {
+          console.warn(`No se pudo subir ${k} a Supabase Storage:`, uploadErr);
+        }
+
+        uploadedDocs.push({
+          docId: k,
+          label: docConfig.find((item) => item.id === k)?.label?.replace(' (Opcional)', '') || k,
+          name: d.name,
+          originalSize: d.originalSize,
+          compressedSize: d.compressedSize,
+          uploadedAt: d.uploadedAt,
+          publicUrl,
+          storagePath,
+          isPdf: Boolean(d.isPdf || d.name?.toLowerCase().endsWith('.pdf')),
+          status: 'Pendiente de cotejo'
+        });
       }
-    }, 150);
 
-    showToast('¡Ficha Generada con Éxito!', `Folio asignado: ${folio}. Toma una captura o foto de tu ficha.`, 'success');
+      const newVoucher = {
+        folio,
+        level,
+        levelTitle: level === 'prepa' ? 'Prepa en Línea IPSUR' : 'IUPS Universidad en Línea',
+        institution: level === 'prepa' ? PREPA_DATA.institution : IUPS_DATA.institution,
+        status: 'Pendiente',
+        date: new Date().toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }),
+        time: new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }),
+        formData: { ...formData },
+        uploadedDocs,
+        documents: uploadedDocs,
+        hasUploadedDocs: uploadedDocs.length > 0
+      };
+
+      // Save to Supabase PostgreSQL via AppContext + localStorage backup
+      if (addPreregistration) {
+        await addPreregistration(newVoucher);
+      }
+      try {
+        localStorage.setItem('ipsur_last_voucher', JSON.stringify(newVoucher));
+      } catch (err) {
+        console.warn('Could not save last voucher to localStorage', err);
+      }
+
+      setCompletedVoucher(newVoucher);
+
+      setTimeout(() => {
+        if (voucherTopRef.current) {
+          voucherTopRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          const elem = document.getElementById('preinscripcion');
+          if (elem) elem.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 150);
+
+      showToast('¡Ficha Generada y Guardada en la Nube!', `Folio asignado: ${folio}. Toma una captura o foto de tu ficha.`, 'success');
+    } finally {
+      setIsSubmittingForm(false);
+    }
   };
 
   const copyFolioToClipboard = () => {
