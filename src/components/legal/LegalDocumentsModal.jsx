@@ -110,7 +110,7 @@ export default function LegalDocumentsModal() {
       onClick={closeLegalModal}
     >
       <div 
-        className="relative w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.65)] border border-slate-200 flex flex-col overflow-hidden"
+        className="relative w-full max-w-4xl max-h-[92dvh] bg-white rounded-3xl shadow-[0_30px_90px_rgba(0,0,0,0.65)] border border-slate-200 flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Institutional Dark Header */}
@@ -179,7 +179,7 @@ export default function LegalDocumentsModal() {
         </div>
 
         {/* Scrollable Legal Text Body */}
-        <div className="flex-1 overflow-y-auto px-5 sm:px-8 py-6 space-y-5 text-slate-700 select-text bg-white">
+        <div className="flex-1 min-h-0 overflow-y-auto px-5 sm:px-8 py-6 space-y-5 text-slate-700 select-text bg-white overscroll-contain">
           
           {/* If Authenticated & Accepted, Show Official Electronic Consent Receipt */}
           {userAcceptance?.accepted && (
