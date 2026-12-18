@@ -145,9 +145,9 @@ export default function Navbar() {
       {/* Main Executive Clean White Navbar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs w-full">
         <div className="w-full max-w-[1920px] mx-auto px-2.5 sm:px-6 md:px-8">
-          <div className="flex items-center justify-between gap-2 h-14 sm:h-16 md:h-18 min-w-0">
+          <div className="flex items-center justify-between gap-2 h-14 sm:h-16 min-w-0">
             
-            {/* Left Header Section: Hamburger + Compact Mobile Brand / Desktop Real-Time Capsule */}
+            {/* Left Header Section: Prominent Mobile/Tablet Menu Button + Compact Brand / Desktop Real-Time Capsule */}
             <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
               <button
                 type="button"
@@ -155,21 +155,22 @@ export default function Navbar() {
                   const event = new CustomEvent('toggle-ipsur-sidebar');
                   window.dispatchEvent(event);
                 }}
-                className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer flex-shrink-0"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 lg:p-2 rounded-xl bg-gradient-to-r from-[#0A1128] to-ipsur-pink-600 lg:bg-none text-white lg:text-slate-600 lg:hover:text-slate-900 lg:hover:bg-slate-100 transition cursor-pointer flex-shrink-0 shadow-xs lg:shadow-none"
                 title="Menú lateral: Haz clic para mostrar u ocultar la barra de opciones de navegación"
                 aria-label="Abrir menú de navegación"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+                <span className="lg:hidden text-[11px] sm:text-xs font-extrabold tracking-wide">Menú</span>
               </button>
 
-              {/* Mobile Compact Campus Logo (< md) so top bar NEVER overflows on phones */}
+              {/* Mobile Compact Campus Logo (< md) strictly bounded so it NEVER overflows */}
               <div className="flex md:hidden items-center gap-2 min-w-0">
                 <img
                   src={selectedPortalLevel === 'universidad' ? '/logo-iups.png' : '/logo-ipsur.png'}
                   alt={selectedPortalLevel === 'universidad' ? 'IUPS' : 'IPSUR'}
-                  className="h-7 w-auto object-contain flex-shrink-0"
+                  className="h-7 max-w-[96px] w-auto object-contain flex-shrink-0"
                 />
-                <span className="text-[11px] font-black text-slate-800 truncate hidden xs:inline sm:inline">
+                <span className="text-[11px] font-black text-slate-800 truncate hidden sm:inline">
                   {selectedPortalLevel === 'universidad' ? 'IUPS Campus' : 'Prepa IPSUR'}
                 </span>
               </div>

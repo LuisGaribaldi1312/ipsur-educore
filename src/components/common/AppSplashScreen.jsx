@@ -133,7 +133,7 @@ export default function AppSplashScreen({ onFinish }) {
               }`}
               title="Prepa en Línea IPSUR · Bachillerato Oficial SEP"
             >
-              <div className="h-16 sm:h-20 md:h-22 w-auto flex items-center justify-center">
+              <div className="h-14 sm:h-20 md:h-24 max-w-[130px] sm:max-w-[200px] w-auto flex items-center justify-center">
                 <img 
                   src="/logo-ipsur-outline.png" 
                   alt="IPSUR Bachillerato Oficial" 
@@ -148,7 +148,7 @@ export default function AppSplashScreen({ onFinish }) {
             </div>
 
             {/* Elegant Vertical Luminous Gradient Divider */}
-            <div className="h-16 sm:h-20 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-white/30 to-[#0284C7] flex-shrink-0 opacity-80" />
+            <div className="h-14 sm:h-20 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-white/30 to-[#0284C7] flex-shrink-0 opacity-80" />
 
             {/* LOGO 2: IUPS UNIVERSIDAD (Transparent PNG con contorno blanco) */}
             <div 
@@ -161,7 +161,7 @@ export default function AppSplashScreen({ onFinish }) {
               }`}
               title="IUPS Instituto Universitario Peninsular del Sur · Educación Superior"
             >
-              <div className="h-16 sm:h-20 md:h-22 w-auto flex items-center justify-center">
+              <div className="h-14 sm:h-20 md:h-24 max-w-[130px] sm:max-w-[200px] w-auto flex items-center justify-center">
                 <img 
                   src="/logo-iups-outline.png" 
                   alt="IUPS Universidad Oficial" 

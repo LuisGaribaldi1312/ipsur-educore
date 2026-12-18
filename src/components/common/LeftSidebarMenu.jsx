@@ -377,7 +377,7 @@ export default function LeftSidebarMenu() {
               {isExpanded ? (
                 <div className="flex flex-col items-center">
                   {/* Transparent White-Outlined Official Logo */}
-                  <div className="w-48 h-18 flex items-center justify-center mb-2 transition-transform hover:scale-105">
+                  <div className="w-48 h-16 flex items-center justify-center mb-2 transition-transform hover:scale-105">
                     <img 
                       src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                       alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo Oficial' : 'IPSUR Logo Oficial'} 

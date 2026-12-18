@@ -83,3 +83,12 @@
 .animate-toast-bar {
   animation: toast-progress 3s linear forwards;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

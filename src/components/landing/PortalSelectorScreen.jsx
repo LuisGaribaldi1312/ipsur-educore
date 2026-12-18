@@ -63,13 +63,13 @@ export default function PortalSelectorScreen() {
             <img 
               src="/logo-ipsur-outline.png" 
               alt="IPSUR Logo" 
-              className="h-7 sm:h-10 w-auto object-contain filter drop-shadow-md"
+              className="h-6 max-w-[86px] sm:h-9 sm:max-w-none w-auto object-contain filter drop-shadow-md"
             />
             <div className="h-5 sm:h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-500 to-[#0284C7]" />
             <img 
               src="/logo-iups-outline.png" 
               alt="IUPS Logo" 
-              className="h-6.5 sm:h-9 w-auto object-contain filter drop-shadow-md"
+              className="h-6 max-w-[82px] sm:h-9 sm:max-w-none w-auto object-contain filter drop-shadow-md"
             />
           </div>
           <div className="hidden md:block text-left">

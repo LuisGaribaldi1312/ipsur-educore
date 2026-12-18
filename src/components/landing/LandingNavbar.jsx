@@ -121,26 +121,26 @@ export default function LandingNavbar() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-6 lg:px-12 xl:px-16 py-2 sm:py-3 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
         
-        {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) - Transparent PNG */}
+        {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) - Strictly bounded valid Tailwind heights */}
         <a 
           href="#inicio" 
           onClick={(e) => handleLinkClick(e, '#inicio')}
           className="flex items-center gap-2 sm:gap-3 group cursor-pointer flex-shrink-0 min-w-0"
           title="IPSUR e IUPS - Plataforma Oficial"
         >
-          <div className="flex items-center gap-2 sm:gap-3.5 py-0.5 transition-all">
+          <div className="flex items-center gap-1.5 sm:gap-3 py-0.5 transition-all">
             <img 
               src="/logo-ipsur.png" 
               alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
-              className="h-7 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
+              className="h-6 max-w-[88px] sm:h-9 sm:max-w-[140px] md:h-10 md:max-w-none w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
-            <div className="h-6 sm:h-8 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7] flex-shrink-0 opacity-75" />
+            <div className="h-5 sm:h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7] flex-shrink-0 opacity-75" />
             <img 
               src="/logo-iups.png" 
               alt="IUPS Instituto Universitario Peninsular del Sur" 
-              className="h-6.5 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
+              className="h-6 max-w-[84px] sm:h-8 sm:max-w-[135px] md:h-9 md:max-w-none w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
           </div>
           <div className="hidden 2xl:flex flex-col">
@@ -172,8 +172,8 @@ export default function LandingNavbar() {
           ))}
         </nav>
 
-        {/* Right Area: Direct Portal Dropdown / Login Access */}
-        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+        {/* Right Area: Direct Portal Dropdown / Login Access + Clear Mobile/Tablet Menu Button */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
           
           {/* PWA Mobile Quick Button */}
           {!isPwaInstalled && (
@@ -195,7 +195,7 @@ export default function LandingNavbar() {
                 setMobileMenuOpen(false);
                 setPortalDropdownOpen(prev => !prev);
               }}
-              className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs md:text-sm font-black text-white bg-gradient-to-r from-[#0A1128] via-[#141B41] to-ipsur-pink-600 hover:from-[#141B41] hover:to-ipsur-pink-500 shadow-md hover:shadow-lg transition-all cursor-pointer ring-2 ring-slate-100 whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-2 px-2.5 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs md:text-sm font-black text-white bg-gradient-to-r from-[#0A1128] via-[#141B41] to-ipsur-pink-600 hover:from-[#141B41] hover:to-ipsur-pink-500 shadow-md hover:shadow-lg transition-all cursor-pointer ring-1 sm:ring-2 ring-slate-100 whitespace-nowrap"
             >
               <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-pink-300 flex-shrink-0" />
               <span className="sm:hidden">Portal</span>
@@ -284,19 +284,44 @@ export default function LandingNavbar() {
             )}
           </div>
 
-          {/* Mobile Menu Toggle Button */}
+          {/* Mobile / Tablet Clear Menu Toggle Button */}
           <button
             type="button"
             onClick={() => {
               setPortalDropdownOpen(false);
               setMobileMenuOpen(!mobileMenuOpen);
             }}
-            className="xl:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer flex-shrink-0"
+            className="xl:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold transition cursor-pointer flex-shrink-0 shadow-xs"
             aria-label="Abrir Menú"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5 text-pink-300" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5 text-pink-300" />}
+            <span>Menú</span>
           </button>
         </div>
+      </div>
+
+      {/* ALWAYS-VISIBLE Navigation Bar for Phones & Tablets (< xl) */}
+      <div className="xl:hidden w-full bg-slate-50/95 border-t border-slate-200/90 px-2.5 sm:px-6 py-1.5">
+        <nav
+          aria-label="Navegación Principal Móvil y Tablet"
+          className="flex items-center md:justify-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => handleLinkClick(e, link.href)}
+              className="px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-700 bg-white hover:bg-pink-50 hover:text-ipsur-pink-600 border border-slate-200/90 hover:border-pink-300 transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap flex-shrink-0 shadow-2xs"
+            >
+              <span>{link.label}</span>
+              {link.badge && (
+                <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-pink-100 text-ipsur-pink-700">
+                  QR
+                </span>
+              )}
+            </a>
+          ))}
+        </nav>
       </div>
 
       {/* Mobile Drawer Navigation (Scrollable & clean without duplicating header logos) */}

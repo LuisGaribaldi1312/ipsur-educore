@@ -354,7 +354,7 @@ export default function LoginScreen() {
                 
                 {/* Floating Institutional Logo (Transparent with white contour) */}
                 <div className="inline-block relative mb-3">
-                  <div className="w-52 sm:w-60 h-20 sm:h-22 mx-auto flex items-center justify-center transform transition-transform duration-300 hover:scale-105">
+                  <div className="w-48 sm:w-56 h-16 sm:h-20 mx-auto flex items-center justify-center transform transition-transform duration-300 hover:scale-105">
                     <img 
                       src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                       alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
