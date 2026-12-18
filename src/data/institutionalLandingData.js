@@ -202,7 +202,7 @@ export const IUPS_DATA = {
         id: 'lic-pedagogia',
         name: 'Licenciatura en Pedagogía',
         area: 'Educación y Humanidades',
-        duration: '3 años (9 cuatrimestres)',
+        duration: '9 cuatrimestres (3 años)',
         modality: 'Mixta / Ejecutiva / En Línea',
         desc: 'Diseño curricular, psicología del aprendizaje, gestión escolar y tecnologías pedagógicas digitales para todos los niveles formativos.',
         field: 'Dirección escolar, diseño instruccional, docencia y capacitación'
@@ -214,7 +214,7 @@ export const IUPS_DATA = {
         id: 'ing-civil',
         name: 'Ingeniería Civil',
         area: 'Construcción e Infraestructura',
-        duration: '3 años y 4 meses (10 cuatrimestres)',
+        duration: '9 cuatrimestres (3 años)',
         modality: 'Mixta / Ejecutiva',
         desc: 'Cálculo estructural, mecánica de suelos, hidráulica, vías terrestres, topografía y dirección de proyectos de edificación y urbanismo.',
         field: 'Constructoras, obra pública, cálculo estructural, gerencia de proyectos'
@@ -223,7 +223,7 @@ export const IUPS_DATA = {
         id: 'ing-electrica',
         name: 'Ingeniería Eléctrica',
         area: 'Energía y Sistemas',
-        duration: '3 años y 4 meses (10 cuatrimestres)',
+        duration: '9 cuatrimestres (3 años)',
         modality: 'Mixta / Ejecutiva',
         desc: 'Sistemas de potencia eléctrica, subestaciones, energías renovables, automatización industrial e instalaciones de alta/baja tensión.',
         field: 'Plantas industriales, CFE, consultoría energética, proyectos solares y eólicos'
@@ -232,7 +232,7 @@ export const IUPS_DATA = {
         id: 'ing-mecanica-automotriz',
         name: 'Ingeniería en Mecánica Automotriz',
         area: 'Nuevas Carreras 2026',
-        duration: '3 años y 4 meses (10 cuatrimestres)',
+        duration: '9 cuatrimestres (3 años)',
         modality: 'Mixta / Ejecutiva',
         desc: 'Diagnóstico electrónico computarizado, trenes motrices híbridos y eléctricos, termodinámica y gestión de centros de servicio automotriz.',
         field: 'Industria automotriz, agencias oficiales, centros de diagnóstico y flotas'

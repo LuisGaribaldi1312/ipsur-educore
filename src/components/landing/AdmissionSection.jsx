@@ -359,10 +359,10 @@ export default function AdmissionSection() {
                       </>
                     ) : (
                       <>
-                        <optgroup label="Licenciatura">
+                        <optgroup label="Licenciatura (9 Cuatrimestres)">
                           <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía</option>
                         </optgroup>
-                        <optgroup label="Ingenierías">
+                        <optgroup label="Ingenierías (9 Cuatrimestres)">
                           <option value="Ingeniería Civil">Ingeniería Civil</option>
                           <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
                           <option value="Ingeniería en Mecánica Automotriz">Ingeniería en Mecánica Automotriz</option>

@@ -597,10 +597,10 @@ export default function PreregistrationSection() {
                         </>
                       ) : (
                         <>
-                          <optgroup label="Licenciatura Oficial (3 Años)">
+                          <optgroup label="Licenciatura Oficial (9 Cuatrimestres · 3 Años)">
                             <option value="Licenciatura en Pedagogía">Licenciatura en Pedagogía</option>
                           </optgroup>
-                          <optgroup label="Ingenierías Oficiales (3 Años y 4 Meses)">
+                          <optgroup label="Ingenierías Oficiales (9 Cuatrimestres · 3 Años)">
                             <option value="Ingeniería Civil">Ingeniería Civil</option>
                             <option value="Ingeniería Eléctrica">Ingeniería Eléctrica</option>
                             <option value="Ingeniería Mecánica Automotriz">Ingeniería en Mecánica Automotriz</option>
