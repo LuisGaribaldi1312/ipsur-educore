@@ -371,7 +371,7 @@ export default function PreregistrationSection() {
         {!completedVoucher ? (
           <div>
             {/* Section Header */}
-            <div className="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+            <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-12">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold mb-3 shadow-md">
                 <Sparkles className="w-3.5 h-3.5 text-ipsur-pink-400" />
                 <span>Trámite Anticipado 100% en Línea</span>
@@ -382,11 +382,11 @@ export default function PreregistrationSection() {
               </h2>
 
               <p className="mt-3 text-xs sm:text-sm md:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
-                Completa tus datos para generar al instante tu <strong className="text-white font-bold">Ficha Oficial con Código QR y Folio</strong>. La carga de documentos es totalmente <strong className="text-pink-300 font-bold">opcional</strong> (puedes subirlos ahora para que el sistema los comprima automáticamente o llevarlos en físico el día de tu visita):
+                Completa tus datos para generar al instante tu <strong className="text-white font-bold">Ficha Oficial con Código QR y Folio</strong>. La carga de documentos es totalmente <strong className="text-pink-300 font-bold">opcional</strong> (puedes subirlos ahora o entregarlos en físico el día de tu visita):
               </p>
 
               {/* Segmented Level Selector */}
-              <div className="mt-8 inline-flex p-1.5 bg-slate-950/80 rounded-2xl border border-slate-800 shadow-inner max-w-md w-full">
+              <div className="mt-6 sm:mt-8 inline-flex p-1.5 bg-slate-950/80 rounded-2xl border border-slate-800 shadow-inner max-w-md w-full">
                 <button
                   type="button"
                   onClick={() => {
@@ -427,29 +427,92 @@ export default function PreregistrationSection() {
                   <span>IUPS Universidad</span>
                 </button>
               </div>
+
+              {/* Live Visual Stepper Bar (Clean overview on Phone, Tablet & Desktop) */}
+              <div className="mt-6 max-w-4xl mx-auto">
+                <div className={`grid gap-2 sm:gap-3 ${level === 'prepa' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-1 sm:grid-cols-3'}`}>
+                  {[
+                    {
+                      num: '01',
+                      title: 'Alumno y Programa',
+                      done: Boolean(formData.studentName.trim() && formData.studentPhone.trim())
+                    },
+                    ...(level === 'prepa' ? [{
+                      num: '02',
+                      title: 'Padre o Tutor',
+                      done: Boolean(formData.tutorName.trim())
+                    }] : []),
+                    {
+                      num: level === 'prepa' ? '03' : '02',
+                      title: 'Domicilio',
+                      done: Boolean(formData.street.trim() || formData.colonia.trim())
+                    },
+                    {
+                      num: level === 'prepa' ? '04' : '03',
+                      title: 'Documentos (Opcional)',
+                      done: Object.values(documents).some(d => d?.dataUrl)
+                    }
+                  ].map((step) => (
+                    <div
+                      key={step.num}
+                      className={`flex items-center gap-2.5 px-3 py-2.5 rounded-2xl border text-left transition ${
+                        step.done
+                          ? 'bg-emerald-950/60 border-emerald-500/50 text-emerald-100'
+                          : 'bg-slate-800/70 border-slate-700/80 text-slate-300'
+                      }`}
+                    >
+                      <span className={`w-7 h-7 rounded-xl flex items-center justify-center text-[11px] font-mono font-black flex-shrink-0 ${
+                        step.done
+                          ? 'bg-emerald-500 text-white'
+                          : level === 'prepa'
+                          ? 'bg-ipsur-pink-600/25 text-pink-300 border border-pink-500/40'
+                          : 'bg-sky-500/25 text-sky-300 border border-sky-400/40'
+                      }`}>
+                        {step.done ? <Check className="w-3.5 h-3.5" /> : step.num}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="text-[9px] uppercase tracking-wider text-slate-400 block leading-none">
+                          Paso {step.num}
+                        </span>
+                        <span className="text-[11px] sm:text-xs font-bold text-white truncate block mt-0.5">
+                          {step.title}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Main Pre-registration Form Layout */}
-            <form onSubmit={handleSubmit} className="max-w-6xl mx-auto space-y-8">
+            {/* Main Pre-registration Form Layout (Balanced 12-col symmetry for Tablet & Desktop) */}
+            <form onSubmit={handleSubmit} className="max-w-5xl mx-auto space-y-5 sm:space-y-6">
               
               {/* STEP 1: INFORMACIÓN DEL ALUMNO Y PROGRAMA */}
-              <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                <div className="flex items-center gap-3 pb-4 border-b border-slate-700/80">
-                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-white ${
-                    level === 'prepa' ? 'bg-ipsur-pink-600' : 'bg-sky-600'
-                  }`}>
-                    <User className="w-5 h-5" />
+              <div className="bg-slate-800/80 border border-slate-700 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-5">
+                <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-700/80">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-white flex-shrink-0 ${
+                      level === 'prepa' ? 'bg-ipsur-pink-600' : 'bg-sky-600'
+                    }`}>
+                      <User className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                        Paso 01 · Obligatorio
+                      </span>
+                      <h3 className="text-sm sm:text-lg font-bold text-white leading-snug">
+                        Datos del Alumno y Selección de Programa
+                      </h3>
+                    </div>
                   </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">Paso 01</span>
-                    <h3 className="text-base sm:text-lg font-bold text-white">
-                      Datos del Alumno & Selección de Carrera / Bachillerato
-                    </h3>
-                  </div>
+                  <span className="hidden sm:inline-flex text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-700 flex-shrink-0">
+                    Campos con * requeridos
+                  </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  <div className="lg:col-span-2">
+                {/* Balanced 2-col on Tablet (md) and 6-col on Desktop (lg) — ZERO orphan gaps */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4">
+                  <div className="md:col-span-2 lg:col-span-4">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
                       Nombre Completo del Alumno *
                     </label>
@@ -463,23 +526,9 @@ export default function PreregistrationSection() {
                     />
                   </div>
 
-                  <div>
+                  <div className="lg:col-span-2">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      CURP del Alumno (Opcional si aún no la tienes)
-                    </label>
-                    <input
-                      type="text"
-                      maxLength={18}
-                      value={formData.curp}
-                      onChange={(e) => setFormData({ ...formData, curp: e.target.value.toUpperCase() })}
-                      placeholder="18 dígitos alfanuméricos"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500 uppercase"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Teléfono / WhatsApp de Contacto *
+                      Teléfono / WhatsApp *
                     </label>
                     <input
                       type="tel"
@@ -491,7 +540,21 @@ export default function PreregistrationSection() {
                     />
                   </div>
 
-                  <div>
+                  <div className="lg:col-span-2">
+                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                      CURP del Alumno (Opcional)
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={18}
+                      value={formData.curp}
+                      onChange={(e) => setFormData({ ...formData, curp: e.target.value.toUpperCase() })}
+                      placeholder="18 dígitos alfanuméricos"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500 uppercase"
+                    />
+                  </div>
+
+                  <div className="lg:col-span-2">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
                       Correo Electrónico (Opcional)
                     </label>
@@ -504,7 +567,7 @@ export default function PreregistrationSection() {
                     />
                   </div>
 
-                  <div>
+                  <div className="lg:col-span-2">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
                       Fecha de Nacimiento (Opcional)
                     </label>
@@ -515,11 +578,9 @@ export default function PreregistrationSection() {
                       className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
                     />
                   </div>
-                </div>
 
-                {/* Program & Modality Selection */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                  <div>
+                  {/* Program & Modality Selection cleanly aligned in same symmetrical grid */}
+                  <div className="md:col-span-1 lg:col-span-3">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
                       {level === 'prepa' ? 'Bachillerato Seleccionado *' : 'Licenciatura / Ingeniería Universitaria *'}
                     </label>
@@ -549,7 +610,7 @@ export default function PreregistrationSection() {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="md:col-span-1 lg:col-span-3">
                     <label className="block text-xs font-bold text-slate-300 mb-1.5">
                       Modalidad de Estudio Preferida *
                     </label>
@@ -573,152 +634,161 @@ export default function PreregistrationSection() {
                 </div>
               </div>
 
-              {/* STEP 2: TUTOR (SÓLO SI ES PREPARATORIA) */}
-              {level === 'prepa' && (
-                <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                  <div className="flex items-center gap-3 pb-4 border-b border-slate-700/80">
-                    <div className="w-10 h-10 rounded-2xl bg-ipsur-pink-600 flex items-center justify-center text-white">
-                      <Users className="w-5 h-5" />
+              {/* STEP 2 & STEP 3: Symmetrical Layout for Tutor (Prepa) & Address */}
+              <div className={`grid grid-cols-1 gap-5 sm:gap-6 ${level === 'prepa' ? 'lg:grid-cols-2' : ''}`}>
+                {/* STEP 2: TUTOR (SÓLO SI ES PREPARATORIA) */}
+                {level === 'prepa' && (
+                  <div className="bg-slate-800/80 border border-slate-700 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-5 flex flex-col justify-between">
+                    <div className="space-y-5">
+                      <div className="flex items-center gap-3 pb-3.5 border-b border-slate-700/80">
+                        <div className="w-10 h-10 rounded-2xl bg-ipsur-pink-600 flex items-center justify-center text-white flex-shrink-0">
+                          <Users className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                            Paso 02 · Requerido para Prepa
+                          </span>
+                          <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                            Padre, Madre o Tutor Legal
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="md:col-span-2">
+                          <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                            Nombre Completo del Tutor *
+                          </label>
+                          <input
+                            type="text"
+                            required={level === 'prepa'}
+                            value={formData.tutorName}
+                            onChange={(e) => setFormData({ ...formData, tutorName: e.target.value })}
+                            placeholder="Ej. Roberto Hernández Domínguez"
+                            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                            Teléfono del Tutor (Opcional)
+                          </label>
+                          <input
+                            type="tel"
+                            value={formData.tutorPhone}
+                            onChange={(e) => setFormData({ ...formData, tutorPhone: e.target.value })}
+                            placeholder="(984) 000-0000"
+                            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                            Parentesco
+                          </label>
+                          <select
+                            value={formData.tutorRelationship}
+                            onChange={(e) => setFormData({ ...formData, tutorRelationship: e.target.value })}
+                            className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                          >
+                            <option value="Madre / Padre">Madre / Padre</option>
+                            <option value="Tutor Legal">Tutor Legal</option>
+                            <option value="Abuelo(a)">Abuelo(a)</option>
+                            <option value="Hermano(a) Mayor">Hermano(a) Mayor</option>
+                            <option value="Otro">Otro</option>
+                          </select>
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">Paso 02</span>
-                      <h3 className="text-base sm:text-lg font-bold text-white">
-                        Datos del Padre, Madre o Tutor Legal
-                      </h3>
-                    </div>
                   </div>
+                )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                    <div className="lg:col-span-2">
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                        Nombre Completo del Tutor *
-                      </label>
-                      <input
-                        type="text"
-                        required={level === 'prepa'}
-                        value={formData.tutorName}
-                        onChange={(e) => setFormData({ ...formData, tutorName: e.target.value })}
-                        placeholder="Ej. Roberto Hernández Domínguez"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                        Teléfono del Tutor (Opcional)
-                      </label>
-                      <input
-                        type="tel"
-                        value={formData.tutorPhone}
-                        onChange={(e) => setFormData({ ...formData, tutorPhone: e.target.value })}
-                        placeholder="(984) 000-0000"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                      />
+                {/* STEP 3: DIRECCIÓN Y DOMICILIO */}
+                <div className="bg-slate-800/80 border border-slate-700 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-5 flex flex-col justify-between">
+                  <div className="space-y-5">
+                    <div className="flex items-center gap-3 pb-3.5 border-b border-slate-700/80">
+                      <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-white flex-shrink-0 ${
+                        level === 'prepa' ? 'bg-ipsur-pink-600' : 'bg-sky-600'
+                      }`}>
+                        <MapPin className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                          {level === 'prepa' ? 'Paso 03 · Opcional' : 'Paso 02 · Opcional'}
+                        </span>
+                        <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                          Dirección y Domicilio de Residencia
+                        </h3>
+                      </div>
                     </div>
 
-                    <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                        Parentesco
-                      </label>
-                      <select
-                        value={formData.tutorRelationship}
-                        onChange={(e) => setFormData({ ...formData, tutorRelationship: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                      >
-                        <option value="Madre / Padre">Madre / Padre</option>
-                        <option value="Tutor Legal">Tutor Legal</option>
-                        <option value="Abuelo(a)">Abuelo(a)</option>
-                        <option value="Hermano(a) Mayor">Hermano(a) Mayor</option>
-                        <option value="Otro">Otro</option>
-                      </select>
+                    <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 ${level === 'universidad' ? 'lg:grid-cols-4' : ''}`}>
+                      <div className={`md:col-span-2 ${level === 'universidad' ? 'lg:col-span-2' : ''}`}>
+                        <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                          Calle, Número Exterior e Interior (Opcional)
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.street}
+                          onChange={(e) => setFormData({ ...formData, street: e.target.value })}
+                          placeholder="Ej. Calle 12 Norte Mza 45 Lote 3"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                          Colonia / Fraccionamiento
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.colonia}
+                          onChange={(e) => setFormData({ ...formData, colonia: e.target.value })}
+                          placeholder="Ej. Centro / Villas del Sol"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                          Ciudad / Municipio
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          placeholder="Playa del Carmen"
+                          className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
+                        />
+                      </div>
                     </div>
-                  </div>
-                </div>
-              )}
-
-              {/* STEP 3: DIRECCIÓN Y DOMICILIO */}
-              <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                <div className="flex items-center gap-3 pb-4 border-b border-slate-700/80">
-                  <div className={`w-10 h-10 rounded-2xl flex items-center justify-center text-white ${
-                    level === 'prepa' ? 'bg-ipsur-pink-600' : 'bg-sky-600'
-                  }`}>
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
-                      {level === 'prepa' ? 'Paso 03' : 'Paso 02'}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-white">
-                      Dirección y Domicilio de Residencia
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-                  <div className="lg:col-span-2">
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Calle, Número Exterior e Interior (Opcional)
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.street}
-                      onChange={(e) => setFormData({ ...formData, street: e.target.value })}
-                      placeholder="Ej. Calle 12 Norte Mza 45 Lote 3"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Colonia / Fraccionamiento
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.colonia}
-                      onChange={(e) => setFormData({ ...formData, colonia: e.target.value })}
-                      placeholder="Ej. Centro / Villas del Sol"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1.5">
-                      Ciudad / Municipio
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      placeholder="Playa del Carmen"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-ipsur-pink-500"
-                    />
                   </div>
                 </div>
               </div>
 
               {/* STEP 4: CARGA Y COMPRESIÓN DE DOCUMENTOS (100% OPCIONAL) */}
-              <div className="bg-slate-800/80 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-700/80">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-white">
+              <div className="bg-slate-800/80 border border-slate-700 rounded-2xl sm:rounded-3xl p-5 sm:p-7 shadow-xl space-y-5">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3.5 border-b border-slate-700/80">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-white flex-shrink-0">
                       <Upload className="w-5 h-5" />
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
                           {level === 'prepa' ? 'Paso 04' : 'Paso 03'}
                         </span>
                         <span className="text-[10px] font-black uppercase text-pink-300 bg-pink-950/80 border border-pink-800/80 px-2 py-0.5 rounded-full">
-                          Paso Opcional
+                          100% Opcional
                         </span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-bold text-white">
-                        Carga y Compresión de Documentos (Puedes subirlos ahora o entregarlos en ventanilla)
+                      <h3 className="text-sm sm:text-lg font-bold text-white leading-snug mt-0.5">
+                        Carga y Compresión de Documentos
                       </h3>
                     </div>
                   </div>
 
-                  <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800/80 px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 border border-emerald-800/80 px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start md:self-center flex-shrink-0">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Compresión Automática Activa</span>
                   </span>
@@ -727,51 +797,61 @@ export default function PreregistrationSection() {
                 <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5">
                   <Info className="w-4 h-4 text-sky-400 flex-shrink-0 mt-0.5" />
                   <span>
-                    <strong>¿No tienes tus documentos a la mano?</strong> No te preocupes. Puedes generar tu ficha de preinscripción de inmediato sin subir archivos y llevarlos en físico cuando asistas a la escuela para finalizar tu proceso. Si decides subirlos, el sistema reducirá su peso automáticamente para agilizar tu trámite.
+                    <strong>¿No tienes tus documentos a la mano?</strong> Puedes generar tu ficha con QR ahora mismo sin subir archivos y llevarlos en físico cuando acudas al plantel. Si los subes aquí, se comprimen automáticamente para agilizar tu inscripción.
                   </span>
                 </div>
 
-                {/* Document Upload Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {docConfig.map((doc) => {
+                {/* Document Upload Cards Grid (Even symmetry on Tablet: odd 5th card spans full 2 cols) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {docConfig.map((doc, idx) => {
                     const uploaded = documents[doc.id];
                     const isCompressing = uploaded?.isCompressing;
+                    const isOddLast = docConfig.length % 2 === 1 && idx === docConfig.length - 1;
 
                     return (
                       <div 
                         key={doc.id}
-                        className={`rounded-2xl p-5 border transition-all ${
+                        className={`rounded-2xl p-4 sm:p-5 border transition-all flex flex-col justify-between gap-3 ${
+                          isOddLast ? 'md:col-span-2' : ''
+                        } ${
                           uploaded?.dataUrl 
                             ? 'bg-slate-900/90 border-emerald-600/70 shadow-md shadow-emerald-950/20' 
                             : 'bg-slate-900/60 border-slate-700/90 hover:border-slate-600'
                         }`}
                       >
-                        <div className="flex items-start justify-between gap-3 mb-2">
-                          <div>
-                            <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                              <span>{doc.label}</span>
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                              <span className="truncate">{doc.label.replace(' (Opcional)', '')}</span>
                               {uploaded?.dataUrl && (
                                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                               )}
                             </h4>
-                            <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed">
+                            <p className="text-[11px] text-slate-400 mt-0.5 leading-snug">
                               {doc.desc}
                             </p>
                           </div>
+                          <span className={`text-[9px] font-bold uppercase px-2 py-0.5 rounded-md flex-shrink-0 ${
+                            uploaded?.dataUrl
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                              : 'bg-slate-800 text-slate-400 border border-slate-700'
+                          }`}>
+                            {uploaded?.dataUrl ? 'Listo' : 'Opcional'}
+                          </span>
                         </div>
 
                         {/* Compression status / stats */}
                         {uploaded?.dataUrl && (
-                          <div className="my-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] space-y-1">
-                            <div className="flex items-center justify-between text-slate-300">
-                              <span className="truncate max-w-[180px] font-mono text-[10px] text-slate-400">
+                          <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] space-y-1">
+                            <div className="flex items-center justify-between gap-2 text-slate-300">
+                              <span className="truncate font-mono text-[10px] text-slate-400">
                                 {uploaded.name}
                               </span>
-                              <span className="text-emerald-400 font-bold">
+                              <span className="text-emerald-400 font-bold flex-shrink-0">
                                 Optimizado {uploaded.uploadedAt}
                               </span>
                             </div>
-                            <div className="flex items-center justify-between font-mono text-[10px]">
+                            <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
                               <span className="text-slate-500">
                                 Original: {formatSize(uploaded.originalSize)}
                               </span>
@@ -788,19 +868,19 @@ export default function PreregistrationSection() {
                         )}
 
                         {/* File input button */}
-                        <div className="mt-3">
+                        <div>
                           <label className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer ${
                             uploaded?.dataUrl 
                               ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600'
                               : 'bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-700 hover:to-slate-600 text-white border border-slate-600 shadow-sm'
                           }`}>
-                            <Camera className="w-3.5 h-3.5 text-ipsur-pink-400" />
+                            <Camera className="w-3.5 h-3.5 text-ipsur-pink-400 flex-shrink-0" />
                             <span>
                               {isCompressing 
                                 ? 'Comprimiendo archivo...' 
                                 : uploaded?.dataUrl 
                                 ? 'Cambiar archivo' 
-                                : 'Subir o Tomar Foto (Opcional)'}
+                                : 'Subir o Tomar Foto'}
                             </span>
                             <input
                               type="file"
@@ -818,8 +898,8 @@ export default function PreregistrationSection() {
               </div>
 
               {/* SUBMISSION BUTTON */}
-              <div className="bg-slate-950/90 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
-                <div className="space-y-1 text-center sm:text-left">
+              <div className="bg-slate-950/90 border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col md:flex-row items-center justify-between gap-5 shadow-2xl">
+                <div className="space-y-1 text-center md:text-left">
                   <h4 className="text-base sm:text-lg font-bold text-white">¿Listo para generar tu Ficha Oficial?</h4>
                   <p className="text-xs text-slate-400">
                     Tu ficha se generará de inmediato con Folio y Código QR listo para captura o impresión, aun si no subiste documentos.
@@ -855,12 +935,12 @@ export default function PreregistrationSection() {
 
                 <button
                   type="submit"
-                  disabled={isCompressingAny}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-ipsur-pink-600 via-pink-600 to-rose-600 hover:from-ipsur-pink-500 hover:to-rose-500 text-white font-black text-xs sm:text-sm tracking-wide shadow-xl shadow-ipsur-pink-600/30 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-50"
+                  disabled={isCompressingAny || isSubmittingForm}
+                  className="w-full md:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-ipsur-pink-600 via-pink-600 to-rose-600 hover:from-ipsur-pink-500 hover:to-rose-500 text-white font-black text-xs sm:text-sm tracking-wide shadow-xl shadow-ipsur-pink-600/30 flex items-center justify-center gap-2.5 transition transform hover:-translate-y-0.5 cursor-pointer disabled:opacity-50 flex-shrink-0"
                 >
-                  <FileCheck className="w-4 h-4 text-pink-200" />
-                  <span>Generar Ficha de Preinscripción Ahora</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <FileCheck className="w-4 h-4 text-pink-200 flex-shrink-0" />
+                  <span>{isSubmittingForm ? 'Generando Ficha...' : 'Generar Ficha con QR'}</span>
+                  <ArrowRight className="w-4 h-4 flex-shrink-0" />
                 </button>
               </div>
 
@@ -1134,33 +1214,15 @@ export default function PreregistrationSection() {
               </div>
             </div>
 
-            {/* Bottom Actions under Voucher */}
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+            {/* Bottom Action under Voucher (clean reset without duplicating top toolbar buttons) */}
+            <div className="flex items-center justify-center pt-2">
               <button
                 type="button"
                 onClick={resetForm}
-                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer border border-slate-700"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>Hacer Otro Prerregistro</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={triggerScreenshotGuide}
-                className="px-5 py-2.5 rounded-xl bg-ipsur-pink-600 hover:bg-ipsur-pink-500 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-md"
-              >
-                <Camera className="w-3.5 h-3.5" />
-                <span>Tomar Foto / Captura a la Ficha</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={shareWhatsApp}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer shadow-md"
-              >
-                <MessageCircle className="w-3.5 h-3.5" />
-                <span>Confirmar Folio por WhatsApp con Admisiones</span>
+                <span>Realizar Otro Prerregistro</span>
               </button>
             </div>
 
