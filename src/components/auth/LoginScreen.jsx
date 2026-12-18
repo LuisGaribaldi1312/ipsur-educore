@@ -149,41 +149,42 @@ export default function LoginScreen() {
       </div>
 
       {/* Top Institutional Header Bar */}
-      <header className="relative z-20 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl px-4 sm:px-8 py-3.5 transition">
-        <div className="max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <header className="relative z-20 w-full border-b border-white/10 bg-black/40 backdrop-blur-xl px-3 sm:px-8 py-2.5 sm:py-3.5 transition">
+        <div className="max-w-[1920px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
           
           {/* Logo & School Name */}
-          <div className="flex items-center gap-3.5">
-            <div className="h-11 sm:h-12 w-auto flex items-center justify-center">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+            <div className="h-8 sm:h-11 md:h-12 w-auto flex items-center justify-center flex-shrink-0">
               <img 
                 src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
                 alt={selectedPortalLevel === 'universidad' ? 'IUPS Logo' : 'IPSUR Logo'} 
                 className="h-full w-auto object-contain filter drop-shadow-md"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="font-display font-black tracking-wider text-xs sm:text-sm text-white">
-                  {selectedPortalLevel === 'universidad' ? 'INSTITUTO UNIVERSITARIO PENINSULAR DEL SUR' : 'INSTITUTO PENINSULAR DEL SUR'}
+                <span className="font-display font-black tracking-wider text-xs sm:text-sm text-white truncate">
+                  <span className="sm:hidden">{selectedPortalLevel === 'universidad' ? 'IUPS UNIVERSIDAD' : 'IPSUR PREPA'}</span>
+                  <span className="hidden sm:inline">{selectedPortalLevel === 'universidad' ? 'INSTITUTO UNIVERSITARIO PENINSULAR DEL SUR' : 'INSTITUTO PENINSULAR DEL SUR'}</span>
                 </span>
-                <span className="hidden md:inline-flex items-center gap-1 bg-ipsur-pink-500/20 text-pink-300 border border-ipsur-pink-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <span className="hidden md:inline-flex items-center gap-1 bg-ipsur-pink-500/20 text-pink-300 border border-ipsur-pink-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0">
                   <Award className="w-3 h-3 text-ipsur-pink-400" />
                   <span>RVOE Oficial SEP</span>
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 hidden sm:block font-medium">
+              <p className="text-[11px] text-slate-400 hidden sm:block font-medium truncate">
                 {selectedPortalLevel === 'universidad' ? 'Campus Digital & Universidad en Línea' : 'Campus Digital & Bachillerato en Línea'} · <span className="text-pink-300 italic">"La educación es el camino"</span>
               </p>
             </div>
           </div>
 
           {/* Right Live Indicators */}
-          <div className="flex items-center gap-2.5 sm:gap-3 ml-auto text-xs">
+          <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0 text-xs">
             {/* Return to Institutional Landing Page */}
             <button
               type="button"
               onClick={() => goToLanding()}
-              className="inline-flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer group"
+              className="inline-flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition shadow-xs cursor-pointer group whitespace-nowrap"
               title="Volver a la Página Principal Informativa"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-ipsur-pink-400 group-hover:-translate-x-0.5 transition-transform" />
@@ -194,19 +195,19 @@ export default function LoginScreen() {
             <button
               type="button"
               onClick={() => goToPortalSelector()}
-              className="hidden sm:inline-flex items-center gap-1.5 bg-ipsur-pink-950/70 hover:bg-ipsur-pink-900/80 text-pink-200 border border-ipsur-pink-800/80 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 bg-ipsur-pink-950/70 hover:bg-ipsur-pink-900/80 text-pink-200 border border-ipsur-pink-800/80 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer whitespace-nowrap"
               title="Cambiar entre Portal Prepa IPSUR y Universidad en Línea"
             >
               <Layers className="w-3.5 h-3.5 text-ipsur-pink-400" />
               <span>{selectedPortalLevel === 'universidad' ? 'Portal Universidad' : 'Portal Prepa IPSUR'}</span>
             </button>
 
-            {/* PWA Mobile App Install Pill */}
+            {/* PWA Mobile App Install Pill (Desktop/Tablet sm+; on mobile appears once at bottom of login card) */}
             {!isPwaInstalled && (
               <button
                 type="button"
                 onClick={installPwa}
-                className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 hover:from-pink-500/30 hover:to-indigo-500/30 text-pink-200 border border-pink-400/40 px-3 py-1 rounded-full text-[11px] font-bold transition shadow-xs cursor-pointer group"
+                className="hidden sm:inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-500/20 via-purple-500/20 to-indigo-500/20 hover:from-pink-500/30 hover:to-indigo-500/30 text-pink-200 border border-pink-400/40 px-3 py-1.5 rounded-full text-[11px] font-bold transition shadow-xs cursor-pointer group whitespace-nowrap"
                 title="Descargar e instalar IPSUR EDUCORE como aplicación en Android o iPhone"
               >
                 <Smartphone className="w-3.5 h-3.5 text-pink-300 group-hover:scale-110 transition-transform" />
@@ -216,7 +217,7 @@ export default function LoginScreen() {
 
             <LiveClock variant="topbar" className="hidden lg:flex" />
 
-            <div className="hidden md:flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full text-emerald-300 text-[11px] font-bold">
+            <div className="hidden xl:flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 rounded-full text-emerald-300 text-[11px] font-bold">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -601,15 +602,15 @@ export default function LoginScreen() {
                     <span>Acceso Directo: Super Administrador</span>
                   </button>
 
-                  {/* PWA Mobile App Install Action for Students & Teachers */}
+                  {/* PWA Mobile App Install Action (Mobile only — on sm+ it appears cleanly in top bar without duplicating) */}
                   {!isPwaInstalled && (
                     <button
                       type="button"
                       onClick={installPwa}
-                      className="w-full mt-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500/15 to-teal-500/15 hover:from-emerald-500/25 hover:to-teal-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs group"
+                      className="sm:hidden w-full mt-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500/15 to-teal-500/15 hover:from-emerald-500/25 hover:to-teal-500/25 border border-emerald-400/30 text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-xs group"
                     >
                       <Smartphone className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
-                      <span>📲 Descargar / Instalar App Móvil (Android / iOS)</span>
+                      <span>Instalar App Móvil (Android / iOS)</span>
                     </button>
                   )}
                 </div>

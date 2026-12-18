@@ -66,15 +66,16 @@ export default function LandingNavbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-xs select-none transition-all">
       {/* Top Academic Utility Bar */}
-      <div className="bg-[#0A1128] text-white text-[11px] font-semibold py-2 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-slate-800">
-        <div className="w-full max-w-[1920px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 sm:gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-700/80">
-              <ShieldCheck className="w-3 h-3 text-emerald-400" />
-              <span>Validez Oficial SEP · RVOE Acreditado</span>
+      <div className="bg-[#0A1128] text-white text-[10px] sm:text-[11px] font-semibold py-1.5 sm:py-2 px-3 sm:px-8 lg:px-12 xl:px-16 border-b border-slate-800">
+        <div className="w-full max-w-[1920px] mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-700/80 whitespace-nowrap">
+              <ShieldCheck className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+              <span className="sm:hidden">Validez SEP · RVOE</span>
+              <span className="hidden sm:inline">Validez Oficial SEP · RVOE Acreditado</span>
             </span>
             <span className="hidden md:inline text-slate-400">·</span>
-            <span className="hidden md:inline text-slate-300">
+            <span className="hidden md:inline text-slate-300 truncate">
               Plantel Central: <strong className="text-white font-bold">Playa del Carmen, Quintana Roo</strong>
             </span>
           </div>
@@ -84,10 +85,11 @@ export default function LandingNavbar() {
               href="https://wa.me/529843623473" 
               target="_blank" 
               rel="noreferrer"
-              className="hover:text-white flex items-center gap-1.5 text-slate-200 font-bold transition group"
+              className="hover:text-white flex items-center gap-1.5 text-slate-200 font-bold transition group whitespace-nowrap"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-              <span>WhatsApp Admisiones: (984) 362-3473</span>
+              <MessageCircle className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform flex-shrink-0" />
+              <span className="hidden sm:inline">WhatsApp Admisiones: (984) 362-3473</span>
+              <span className="sm:hidden">(984) 362-3473</span>
             </a>
 
             <span className="hidden lg:inline text-slate-600">|</span>
@@ -119,26 +121,26 @@ export default function LandingNavbar() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-3 sm:py-3.5 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
         
         {/* Institutional Logos (Prepa IPSUR + IUPS Universidad) - Transparent PNG */}
         <a 
           href="#inicio" 
           onClick={(e) => handleLinkClick(e, '#inicio')}
-          className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer flex-shrink-0"
+          className="flex items-center gap-2 sm:gap-3 group cursor-pointer flex-shrink-0 min-w-0"
           title="IPSUR e IUPS - Plataforma Oficial"
         >
-          <div className="flex items-center gap-2.5 sm:gap-3.5 py-1 transition-all">
+          <div className="flex items-center gap-2 sm:gap-3.5 py-0.5 transition-all">
             <img 
               src="/logo-ipsur.png" 
               alt="IPSUR Instituto Peninsular del Sur - Bachillerato" 
-              className="h-9 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
+              className="h-7 sm:h-10 md:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
-            <div className="h-7 sm:h-8 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7] flex-shrink-0 opacity-75" />
+            <div className="h-6 sm:h-8 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7] flex-shrink-0 opacity-75" />
             <img 
               src="/logo-iups.png" 
               alt="IUPS Instituto Universitario Peninsular del Sur" 
-              className="h-8 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
+              className="h-6.5 sm:h-9 md:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-xs"
             />
           </div>
           <div className="hidden 2xl:flex flex-col">
@@ -171,7 +173,7 @@ export default function LandingNavbar() {
         </nav>
 
         {/* Right Area: Direct Portal Dropdown / Login Access */}
-        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
           
           {/* PWA Mobile Quick Button */}
           {!isPwaInstalled && (
@@ -189,17 +191,21 @@ export default function LandingNavbar() {
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
-              onClick={() => setPortalDropdownOpen(prev => !prev)}
-              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-2.5 sm:py-3 rounded-2xl text-xs sm:text-sm font-black text-white bg-gradient-to-r from-[#0A1128] via-[#141B41] to-ipsur-pink-600 hover:from-[#141B41] hover:to-ipsur-pink-500 shadow-md hover:shadow-lg transition-all cursor-pointer ring-2 ring-slate-100"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setPortalDropdownOpen(prev => !prev);
+              }}
+              className="inline-flex items-center gap-1.5 sm:gap-2.5 px-3 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 rounded-xl sm:rounded-2xl text-[11px] sm:text-xs md:text-sm font-black text-white bg-gradient-to-r from-[#0A1128] via-[#141B41] to-ipsur-pink-600 hover:from-[#141B41] hover:to-ipsur-pink-500 shadow-md hover:shadow-lg transition-all cursor-pointer ring-2 ring-slate-100 whitespace-nowrap"
             >
-              <LogIn className="w-4 h-4 text-pink-300" />
-              <span>Portal / Iniciar Sesión</span>
-              <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${portalDropdownOpen ? 'rotate-180' : ''}`} />
+              <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-pink-300 flex-shrink-0" />
+              <span className="sm:hidden">Portal</span>
+              <span className="hidden sm:inline">Portal / Iniciar Sesión</span>
+              <ChevronDown className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 flex-shrink-0 ${portalDropdownOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            {/* Direct Portal Selector Dropdown Menu */}
+            {/* Direct Portal Selector Dropdown Menu (Viewport-safe on phones) */}
             {portalDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 z-50 animate-fadeIn">
+              <div className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-24 sm:top-auto sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 z-50 animate-fadeIn">
                 <div className="pb-2 mb-2 border-b border-slate-100 px-2">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
                     Acceso Oficial a Campus Virtual
@@ -280,68 +286,30 @@ export default function LandingNavbar() {
 
           {/* Mobile Menu Toggle Button */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer"
+            type="button"
+            onClick={() => {
+              setPortalDropdownOpen(false);
+              setMobileMenuOpen(!mobileMenuOpen);
+            }}
+            className="xl:hidden p-2 rounded-xl bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition cursor-pointer flex-shrink-0"
             aria-label="Abrir Menú"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer Navigation (Scrollable & clean without duplicating header logos) */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 shadow-xl space-y-4 animate-fadeIn">
+        <div className="xl:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-5 shadow-xl space-y-3.5 animate-fadeIn max-h-[calc(100dvh-105px)] overflow-y-auto">
           
-          {/* Official Logos Header in Mobile Drawer */}
-          <div className="flex items-center justify-center gap-4 py-2">
-            <img src="/logo-ipsur.png" alt="IPSUR" className="h-10 w-auto object-contain" />
-            <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-300 to-[#0284C7]" />
-            <img src="/logo-iups.png" alt="IUPS" className="h-9 w-auto object-contain" />
-          </div>
-
-          {/* Two Direct Portal Login Cards on Mobile */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block text-center">
-              Acceso Inmediato al Portal para Iniciar Sesión:
-            </span>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                goToPortalApp('prepa');
-              }}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-ipsur-pink-600 to-rose-600 text-white font-bold text-xs shadow-md"
-            >
-              <div className="flex items-center gap-2">
-                <BookOpen className="w-4 h-4" />
-                <span>Iniciar Sesión · Prepa IPSUR</span>
-              </div>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                goToPortalApp('universidad');
-              }}
-              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#0A1128] to-sky-600 text-white font-bold text-xs shadow-md"
-            >
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4" />
-                <span>Iniciar Sesión · IUPS Universidad</span>
-              </div>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-
           <nav className="space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
-                className="flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-extrabold text-slate-800 hover:bg-pink-50 hover:text-ipsur-pink-600 transition"
+                className="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-slate-800 hover:bg-pink-50 hover:text-ipsur-pink-600 transition"
               >
                 <span>{link.label}</span>
                 {link.badge && (
@@ -353,13 +321,47 @@ export default function LandingNavbar() {
             ))}
           </nav>
 
+          {/* Direct Portal Access Buttons */}
+          <div className="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                goToPortalApp('prepa');
+              }}
+              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-ipsur-pink-600 to-rose-600 text-white font-bold text-xs shadow-md cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4" />
+                <span>Portal Prepa IPSUR</span>
+              </div>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                goToPortalApp('universidad');
+              }}
+              className="w-full flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-[#0A1128] to-sky-600 text-white font-bold text-xs shadow-md cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4" />
+                <span>Portal IUPS Universidad</span>
+              </div>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
           {!isPwaInstalled && (
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 installPwa();
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 cursor-pointer"
             >
               <Smartphone className="w-4 h-4 text-sky-600" />
               <span>Instalar Aplicación en el Teléfono</span>

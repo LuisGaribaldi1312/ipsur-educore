@@ -31,15 +31,16 @@ export default function PortalSelectorScreen() {
   } = useApp();
 
   return (
-    <div className="min-h-screen bg-[#060814] text-slate-100 flex flex-col relative overflow-hidden select-none">
+    <div className="min-h-screen w-full bg-[#060814] text-slate-100 flex flex-col relative overflow-x-hidden select-none">
       {/* Dynamic Ambient Background Glows */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-ipsur-pink-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[550px] h-[550px] bg-sky-500/15 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-ipsur-navy-700/20 rounded-full blur-[160px] pointer-events-none" />
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div className="absolute top-0 left-1/4 w-[420px] h-[420px] bg-ipsur-pink-600/15 rounded-full blur-[130px]" />
+        <div className="absolute bottom-0 right-1/4 w-[450px] h-[450px] bg-sky-500/15 rounded-full blur-[140px]" />
+      </div>
 
       {/* Grid Pattern Overlay */}
       <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        className="fixed inset-0 opacity-[0.03] pointer-events-none z-0"
         style={{
           backgroundImage: 'radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px)',
           backgroundSize: '28px 28px'
@@ -47,30 +48,31 @@ export default function PortalSelectorScreen() {
       />
 
       {/* Top Header Bar */}
-      <header className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-5 flex items-center justify-between border-b border-slate-800/80">
+      <header className="relative z-10 w-full max-w-[1920px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 2xl:px-20 py-3.5 sm:py-5 flex items-center justify-between gap-2 border-b border-slate-800/80">
         <button
           onClick={() => goToLanding()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold transition shadow-sm cursor-pointer group"
+          className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px] sm:text-xs font-bold transition shadow-sm cursor-pointer group flex-shrink-0"
         >
-          <ArrowLeft className="w-4 h-4 text-ipsur-pink-500 group-hover:-translate-x-0.5 transition-transform" />
-          <span>Volver a la Página Principal</span>
+          <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-ipsur-pink-500 group-hover:-translate-x-0.5 transition-transform" />
+          <span className="sm:hidden">Inicio</span>
+          <span className="hidden sm:inline">Volver a la Página Principal</span>
         </button>
 
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2.5 py-1">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 py-0.5">
             <img 
               src="/logo-ipsur-outline.png" 
               alt="IPSUR Logo" 
-              className="h-9 sm:h-10 w-auto object-contain filter drop-shadow-md"
+              className="h-7 sm:h-10 w-auto object-contain filter drop-shadow-md"
             />
-            <div className="h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-500 to-[#0284C7]" />
+            <div className="h-5 sm:h-7 w-[1.5px] bg-gradient-to-b from-[#E6007E] via-slate-500 to-[#0284C7]" />
             <img 
               src="/logo-iups-outline.png" 
               alt="IUPS Logo" 
-              className="h-8 sm:h-9 w-auto object-contain filter drop-shadow-md"
+              className="h-6.5 sm:h-9 w-auto object-contain filter drop-shadow-md"
             />
           </div>
-          <div className="hidden sm:block text-left">
+          <div className="hidden md:block text-left">
             <span className="text-xs font-black text-white tracking-wide block leading-none">
               IPSUR · IUPS
             </span>
@@ -83,7 +85,8 @@ export default function PortalSelectorScreen() {
         {!isPwaInstalled && (
           <button
             onClick={installPwa}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 text-slate-300 hover:text-white text-[11px] font-semibold transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/90 text-slate-300 hover:text-white text-[11px] font-semibold transition cursor-pointer flex-shrink-0"
+            title="Instalar App"
           >
             <Smartphone className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden md:inline">Instalar App</span>

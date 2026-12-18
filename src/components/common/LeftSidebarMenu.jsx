@@ -507,7 +507,7 @@ export default function LeftSidebarMenu() {
                   <p className={`text-[10px] font-medium leading-tight mt-0.5 italic ${
                     selectedPortalLevel === 'universidad' ? 'text-sky-200' : 'text-pink-200'
                   }`}>
-                    {selectedPortalLevel === 'universidad' ? 'Educación Superior y Posgrados' : '"La educación es el camino"'}
+                    {selectedPortalLevel === 'universidad' ? 'Licenciatura e Ingenierías' : '"La educación es el camino"'}
                   </p>
                   <p className="text-[9px] text-slate-300 font-light mt-1">
                     {selectedPortalLevel === 'universidad' ? 'Campus Virtual Universitario' : 'Prepa en Línea Oficial SEP'}
@@ -523,78 +523,82 @@ export default function LeftSidebarMenu() {
         </div>
       </aside>
 
-      {/* Floating Trigger Button for Mobile & Tablets */}
-      <div className="fixed bottom-5 left-4 z-40 lg:hidden">
-        <button
-          onClick={() => setIsMobileOpen(true)}
-          className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-ipsur-navy-800 to-ipsur-pink-600 text-white font-bold rounded-2xl shadow-2xl border border-white/20 active:scale-95 transition"
-        >
-          <Menu className="w-5 h-5" />
-          <span className="text-xs font-bold tracking-wide">Menú</span>
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer (Triggered cleanly from Navbar top-left Menu button — no duplicate floating button) */}
       {isMobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex justify-start bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="w-72 max-w-[85%] h-full bg-[#0A0D1B] text-white p-5 flex flex-col justify-between shadow-2xl border-r border-white/10 animate-in slide-in-from-left duration-250">
-            <div>
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-28 h-11 flex items-center justify-center">
-                    <img 
-                      src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
-                      alt="Logo Oficial" 
-                      className="w-full h-full object-contain filter drop-shadow" 
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-white text-xs">
-                      {selectedPortalLevel === 'universidad' ? 'IUPS Universidad' : 'IPSUR Prepa'}
-                    </h3>
-                    <p className="text-[10px] text-pink-300">Menú Móvil</p>
-                  </div>
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex justify-start bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+          onClick={() => setIsMobileOpen(false)}
+        >
+          <div
+            className="w-72 max-w-[85vw] h-full bg-[#0A0D1B] text-white p-4 sm:p-5 flex flex-col shadow-2xl border-r border-white/10 animate-in slide-in-from-left duration-250 overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between pb-3.5 border-b border-white/10 mb-3 flex-shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-24 h-10 flex items-center justify-center flex-shrink-0">
+                  <img 
+                    src={selectedPortalLevel === 'universidad' ? '/logo-iups-outline.png' : '/logo-ipsur-outline.png'} 
+                    alt="Logo Oficial" 
+                    className="w-full h-full object-contain filter drop-shadow" 
+                  />
                 </div>
-                <button
-                  onClick={() => setIsMobileOpen(false)}
-                  className="p-1.5 rounded-lg text-white/70 hover:bg-white/10"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+                <div className="min-w-0">
+                  <h3 className="font-display font-bold text-white text-xs truncate">
+                    {selectedPortalLevel === 'universidad' ? 'IUPS Universidad' : 'IPSUR Prepa'}
+                  </h3>
+                  <p className="text-[10px] text-pink-300 truncate">Menú de Navegación</p>
+                </div>
               </div>
-
-              <nav className="flex flex-col gap-1.5">
-                {menuItems.map(item => {
-                  const Icon = item.icon;
-                  const isActive = item.isActive;
-                  return (
-                    <button
-                      key={item.id}
-                      onClick={() => {
-                        item.action();
-                        setIsMobileOpen(false);
-                      }}
-                      className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${
-                        isActive
-                          ? 'bg-gradient-to-r from-ipsur-navy-700 to-ipsur-pink-600 text-white'
-                          : 'text-slate-300 hover:bg-white/10'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className="w-4 h-4" />
-                        <span>{item.label}</span>
-                      </div>
-                      {item.hasChevron && <ChevronRight className="w-4 h-4 text-pink-300" />}
-                    </button>
-                  );
-                })}
-              </nav>
+              <button
+                type="button"
+                onClick={() => setIsMobileOpen(false)}
+                className="p-1.5 rounded-lg text-white/70 hover:bg-white/10 flex-shrink-0 cursor-pointer"
+                aria-label="Cerrar menú"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
-            <div className="pt-4 border-t border-white/10">
+            <nav className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-1 pr-1">
+              {menuItems.map(item => {
+                const Icon = item.icon;
+                const isActive = item.isActive;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      item.action();
+                      setIsMobileOpen(false);
+                    }}
+                    className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      isActive
+                        ? 'bg-gradient-to-r from-ipsur-navy-700 to-ipsur-pink-600 text-white'
+                        : 'text-slate-300 hover:bg-white/10'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <Icon className="w-4 h-4 flex-shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                      {item.badge && (
+                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white/20 text-white font-mono">
+                          {item.badge}
+                        </span>
+                      )}
+                      {item.hasChevron && <ChevronRight className="w-4 h-4 text-pink-300" />}
+                    </div>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="pt-3 mt-2 border-t border-white/10 flex-shrink-0">
               <button
+                type="button"
                 onClick={logout}
-                className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20 rounded-xl border border-rose-400/30 transition"
+                className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-500/20 rounded-xl border border-rose-400/30 transition cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Cerrar Sesión</span>

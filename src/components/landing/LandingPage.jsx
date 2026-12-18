@@ -12,7 +12,7 @@ import LandingFooter from './LandingFooter';
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-slate-800 flex flex-col antialiased selection:bg-ipsur-pink-500 selection:text-white">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-slate-800 flex flex-col antialiased selection:bg-ipsur-pink-500 selection:text-white">
       {/* Top Navbar with Navigation and Highlighted Portal Option */}
       <LandingNavbar />
 

@@ -142,48 +142,61 @@ export default function Navbar() {
         </div>
       )}
 
-      {/* Main Executive Clean White Navbar matching Screenshot */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
-        <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 md:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-18">
+      {/* Main Executive Clean White Navbar */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs w-full">
+        <div className="w-full max-w-[1920px] mx-auto px-2.5 sm:px-6 md:px-8">
+          <div className="flex items-center justify-between gap-2 h-14 sm:h-16 md:h-18 min-w-0">
             
-            {/* Left Header Section: Hamburger + Grid Icon + Panel de Control */}
-            <div className="flex items-center gap-3 sm:gap-4">
+            {/* Left Header Section: Hamburger + Compact Mobile Brand / Desktop Real-Time Capsule */}
+            <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
               <button
                 type="button"
                 onClick={() => {
                   const event = new CustomEvent('toggle-ipsur-sidebar');
                   window.dispatchEvent(event);
                 }}
-                className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
+                className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer flex-shrink-0"
                 title="Menú lateral: Haz clic para mostrar u ocultar la barra de opciones de navegación"
+                aria-label="Abrir menú de navegación"
               >
                 <Menu className="w-5 h-5" />
               </button>
 
-              {/* Real-Time Date & Time in IPSUR Gradient Capsule (Replaces Panel de Control) */}
+              {/* Mobile Compact Campus Logo (< md) so top bar NEVER overflows on phones */}
+              <div className="flex md:hidden items-center gap-2 min-w-0">
+                <img
+                  src={selectedPortalLevel === 'universidad' ? '/logo-iups.png' : '/logo-ipsur.png'}
+                  alt={selectedPortalLevel === 'universidad' ? 'IUPS' : 'IPSUR'}
+                  className="h-7 w-auto object-contain flex-shrink-0"
+                />
+                <span className="text-[11px] font-black text-slate-800 truncate hidden xs:inline sm:inline">
+                  {selectedPortalLevel === 'universidad' ? 'IUPS Campus' : 'Prepa IPSUR'}
+                </span>
+              </div>
+
+              {/* Real-Time Date & Time in IPSUR Gradient Capsule (Tablet md+ and Desktop) */}
               <div 
-                className="flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-[#0A0D1B] via-[#1E1F5C] to-[#8A004B] text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl shadow-md border border-white/15 select-none"
+                className="hidden md:flex items-center gap-2 lg:gap-3 bg-gradient-to-r from-[#0A0D1B] via-[#1E1F5C] to-[#8A004B] text-white px-3 lg:px-4 py-1.5 lg:py-2 rounded-2xl shadow-md border border-white/15 select-none flex-shrink-0"
                 title="Fecha y hora oficial de México sincronizadas en tiempo real en la plataforma escolar"
               >
                 {/* Live pulsing dot in IPSUR Pink */}
-                <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5 flex-shrink-0">
+                <span className="relative flex h-2 w-2 lg:h-2.5 lg:w-2.5 flex-shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ipsur-pink-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-ipsur-pink-500"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 lg:h-2.5 lg:w-2.5 bg-ipsur-pink-500"></span>
                 </span>
 
-                {/* Real-Time Date */}
-                <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-white/95">
+                {/* Real-Time Date (hidden on medium tablets to avoid crowding) */}
+                <div className="hidden xl:flex items-center gap-1.5 text-xs lg:text-[13px] font-medium text-white/95">
                   <Calendar className="w-3.5 h-3.5 text-pink-300 flex-shrink-0" />
                   <span className="font-sans font-semibold tracking-wide capitalize">
                     {formattedDayCapitalized}, {formattedDate}
                   </span>
                 </div>
 
-                <span className="text-white/30 text-xs hidden sm:inline">•</span>
+                <span className="text-white/30 text-xs hidden xl:inline">•</span>
 
                 {/* Real-Time Clock */}
-                <div className="flex items-center gap-1.5 text-xs sm:text-[13px] font-mono font-black text-pink-200 tracking-wider">
+                <div className="flex items-center gap-1.5 text-xs lg:text-[13px] font-mono font-black text-pink-200 tracking-wider">
                   <Clock className="w-3.5 h-3.5 text-pink-300 flex-shrink-0" />
                   <span>{formattedTime12}</span>
                 </div>
@@ -191,7 +204,7 @@ export default function Navbar() {
 
               {/* Dynamic Campus Level Badge & Switcher for Directivos (Rector, Director, Coordinador) */}
               {canAccessBothPortals ? (
-                <div className="hidden lg:flex items-center p-1 rounded-2xl bg-slate-100 border border-slate-300 shadow-xs">
+                <div className="hidden lg:flex items-center p-1 rounded-2xl bg-slate-100 border border-slate-300 shadow-xs flex-shrink-0">
                   <button
                     type="button"
                     onClick={() => switchPortalScope('prepa')}
@@ -220,7 +233,7 @@ export default function Navbar() {
                   </button>
                 </div>
               ) : (
-                <div className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-xs select-none bg-slate-50 border-slate-200">
+                <div className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold shadow-xs select-none bg-slate-50 border-slate-200 flex-shrink-0">
                   {selectedPortalLevel === 'universidad' ? (
                     <>
                       <GraduationCap className="w-4 h-4 text-sky-600" />
@@ -239,22 +252,22 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setActiveClassroomId(null)}
-                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-gradient-to-r from-ipsur-navy-700 to-ipsur-pink-600 hover:from-ipsur-navy-800 hover:to-ipsur-pink-700 rounded-xl shadow-xs transition cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold text-white bg-gradient-to-r from-ipsur-navy-700 to-ipsur-pink-600 hover:from-ipsur-navy-800 hover:to-ipsur-pink-700 rounded-xl shadow-xs transition cursor-pointer flex-shrink-0"
                   title="Volver a la vista general de todas las salas de clases virtuales"
                 >
-                  <span>← Mis Salas</span>
+                  <span>← Salas</span>
                 </button>
               )}
             </div>
 
             {/* Right Header Section: Cloud Sync + Notifications + Divider + Profile Info */}
-            <div className="flex items-center gap-2.5 sm:gap-4">
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
               
-              {/* Return to Institutional Landing Page */}
+              {/* Return to Institutional Landing Page (Desktop/Tablet sm+; on phones it lives cleanly in the mobile drawer without duplicating) */}
               <button
                 type="button"
                 onClick={() => goToLanding()}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300"
                 title="Ir a la Página Principal Informativa (Prepa y Universidad)"
               >
                 <Globe className="w-3.5 h-3.5 text-ipsur-pink-600" />
@@ -262,26 +275,26 @@ export default function Navbar() {
                 <span className="md:hidden">Web</span>
               </button>
 
-              {/* PWA Mobile App Install Button */}
+              {/* PWA Mobile App Install Button (Desktop/Tablet sm+; on phones it lives inside the mobile drawer) */}
               {!isPwaInstalled && (
                 <button
                   type="button"
                   onClick={installPwa}
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-gradient-to-r from-pink-500/10 to-indigo-500/10 text-ipsur-pink-700 border-pink-200/80 hover:bg-pink-100/50 hover:border-pink-300"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-gradient-to-r from-pink-500/10 to-indigo-500/10 text-ipsur-pink-700 border-pink-200/80 hover:bg-pink-100/50 hover:border-pink-300"
                   title="Instalar IPSUR EDUCORE como aplicación en tu celular (Android / iOS) o computadora"
                 >
                   <Smartphone className="w-3.5 h-3.5 text-ipsur-pink-600" />
-                  <span className="hidden sm:inline">Instalar App</span>
-                  <span className="sm:hidden">App</span>
+                  <span className="hidden lg:inline">Instalar App</span>
+                  <span className="lg:hidden">App</span>
                 </button>
               )}
 
-              {/* Real-Time Cloud & P2P Sync Indicator */}
+              {/* Real-Time Cloud Sync Indicator */}
               <button
                 type="button"
                 onClick={() => setP2PModalOpen(true)}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
-                title="Sincronización en Tiempo Real Activa: Los datos se actualizan automáticamente entre tu Laptop (Wi-Fi) y Celular (Datos Móviles 4G/5G)"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition shadow-xs cursor-pointer border bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+                title="Sincronización en Tiempo Real Activa con Supabase"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <Cloud className="w-3.5 h-3.5 text-ipsur-pink-600" />
@@ -292,7 +305,10 @@ export default function Navbar() {
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setNotificationsOpen(!notificationsOpen)}
+                  onClick={() => {
+                    setProfileMenuOpen(false);
+                    setNotificationsOpen(!notificationsOpen);
+                  }}
                   className="relative p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
                   title="Notificaciones: Consulta avisos institucionales, convocatorias de exámenes y alertas urgentes"
                 >
@@ -304,9 +320,9 @@ export default function Navbar() {
                   )}
                 </button>
 
-                {/* Notifications Dropdown */}
+                {/* Notifications Dropdown (Viewport-safe width on phones) */}
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-16 sm:top-auto sm:mt-2 sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 py-3 z-50 animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-4 pb-2 border-b border-slate-100 flex items-center justify-between">
                       <span className="font-display font-black text-xs text-slate-900 uppercase tracking-wider">
                         Notificaciones Institucionales
@@ -351,21 +367,24 @@ export default function Navbar() {
               {/* Vertical Divider matching screenshot */}
               <div className="h-6 w-px bg-slate-300"></div>
 
-              {/* User Profile matching Screenshot */}
+              {/* User Profile */}
               <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                  className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-slate-50 transition text-left cursor-pointer"
+                  onClick={() => {
+                    setNotificationsOpen(false);
+                    setProfileMenuOpen(!profileMenuOpen);
+                  }}
+                  className="flex items-center gap-2 p-1 rounded-xl hover:bg-slate-50 transition text-left cursor-pointer"
                   title="Tu perfil escolar: Datos personales, cambio de rol para pruebas y cierre seguro de sesión"
                 >
                   <img
                     src={currentUser?.avatar || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80'}
                     alt={currentUser?.name || 'Usuario'}
-                    className="w-9 h-9 rounded-full object-cover border border-slate-300 shadow-xs"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover border border-slate-300 shadow-xs"
                   />
                   <div className="hidden sm:block text-left">
-                    <p className="text-xs font-bold text-slate-900 leading-tight">
+                    <p className="text-xs font-bold text-slate-900 leading-tight max-w-[130px] truncate">
                       {currentUser?.name || 'Luis Alberto Garibaldi'}
                     </p>
                     <p className="text-[11px] text-slate-500 font-medium leading-tight">
@@ -377,7 +396,7 @@ export default function Navbar() {
 
                 {/* Profile & Session Dropdown Menu */}
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="fixed sm:absolute right-3 sm:right-0 left-3 sm:left-auto top-16 sm:top-auto sm:mt-2 sm:w-72 rounded-2xl bg-white shadow-2xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150 max-h-[80dvh] overflow-y-auto">
                     <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
                       <p className="text-xs font-bold text-slate-900">{currentUser?.name}</p>
                       <p className="text-[11px] text-slate-500 font-mono truncate">{currentUser?.email}</p>

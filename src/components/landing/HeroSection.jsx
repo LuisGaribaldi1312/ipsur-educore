@@ -42,13 +42,13 @@ export default function HeroSection() {
         
         {/* Top Accreditation & Institutional Badge */}
         <div className="flex items-center justify-center mb-6 text-center">
-          <div className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 text-xs sm:text-sm font-semibold">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3.5 sm:px-5 py-2 rounded-2xl sm:rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 text-[11px] sm:text-sm font-semibold max-w-full">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
             <span className="font-bold text-[#0A1128]">Instituto Peninsular del Sur & IUPS Universidad</span>
-            <span className="text-slate-300">•</span>
+            <span className="text-slate-300 hidden sm:inline">•</span>
             <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Validez Oficial SEP · Acuerdo RVOE Bachillerato 202664BA</span>
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+              <span>Validez Oficial SEP · RVOE 202664BA</span>
             </span>
           </div>
         </div>
@@ -215,19 +215,19 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Floating Academic Trust Badge 1: Top Right */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 bg-white p-3 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-3 z-20">
-                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
-                  <ShieldCheck className="w-5 h-5" />
+              {/* Floating Academic Trust Badge 1: Top Right (Viewport-safe on phones) */}
+              <div className="absolute -top-3 right-2 sm:-top-4 sm:-right-4 bg-white p-2.5 sm:p-3.5 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-2.5 sm:gap-3 z-20 max-w-[calc(100%-1rem)]">
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold flex-shrink-0">
+                  <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Acreditación Oficial</span>
-                  <span className="text-xs font-black text-slate-900">Acuerdo Bachillerato 202664BA</span>
+                <div className="min-w-0">
+                  <span className="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Acreditación Oficial</span>
+                  <span className="text-[11px] sm:text-xs font-black text-slate-900 block truncate">Acuerdo Bachillerato 202664BA</span>
                 </div>
               </div>
 
               {/* Floating Academic Trust Badge 2: Bottom Left */}
-              <div className="absolute -bottom-5 left-2 sm:left-4 bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-2.5 sm:gap-3 z-20">
+              <div className="absolute -bottom-4 left-2 sm:-bottom-5 sm:left-4 bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-slate-200 flex items-center gap-2.5 sm:gap-3 z-20 max-w-[calc(100%-1rem)]">
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-pink-100 text-ipsur-pink-600 flex items-center justify-center font-bold flex-shrink-0">
                   <Laptop className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
